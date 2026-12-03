@@ -39,13 +39,15 @@ export default function Page() {
                 text={DATA.description}
               />
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                <div className="flex gap-2 pt-1">
-                  <Link
-                    href="#projects"
-                    className="h-9 px-4 inline-flex items-center rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-                  >
-                    Projects
-                  </Link>
+                <div className="flex flex-nowrap gap-1 sm:gap-2 pt-1 overflow-x-auto [scrollbar-width:none]">
+                  {DATA.heroSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="shrink-0 h-7 px-2 text-[11px] sm:h-9 sm:px-4 sm:text-sm inline-flex items-center rounded-full border border-blue-200 bg-background text-foreground dark:border-blue-900"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </BlurFade>
             </div>
