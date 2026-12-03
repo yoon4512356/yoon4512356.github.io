@@ -9,6 +9,14 @@ type CodeProps = ComponentProps<"code"> & {
 export const mdxComponents = {
   MediaContainer,
   pre: (props: ComponentProps<"pre">) => <CodeBlock {...props} />,
+  // 이미지를 누르면 원본 크기로 새 탭에서 열림
+  img: ({ src, alt, ...props }: ComponentProps<"img">) => (
+    <a href={typeof src === "string" ? src : undefined} target="_blank" rel="noopener noreferrer" className="block not-prose my-6 no-underline">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt ?? ""} loading="lazy" className="w-full rounded-lg border bg-white cursor-zoom-in" {...props} />
+      {alt && <span className="block mt-2 text-center text-xs text-muted-foreground">{alt}</span>}
+    </a>
+  ),
   hr: (props: ComponentProps<"hr">) => (
     <div className="my-10 flex w-full items-center" {...props}>
       <div

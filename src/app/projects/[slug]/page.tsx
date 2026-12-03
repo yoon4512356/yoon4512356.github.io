@@ -76,9 +76,6 @@ export default async function ProjectPage({
         )}
       </div>
 
-      {project.image && (
-        <img src={project.image} alt={`${project.title} 아키텍처`} className="w-full rounded-xl border mb-8" />
-      )}
 
       <article className="prose max-w-full text-pretty dark:prose-invert prose-headings:tracking-tight prose-h2:text-xl prose-h3:text-base">
         <MDXContent code={project.mdx} components={mdxComponents} />

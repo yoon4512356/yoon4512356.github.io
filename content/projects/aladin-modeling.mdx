@@ -9,6 +9,7 @@ summary: 알라딘 도서 API 데이터를 성격별로 나눠, 정형 정보는
 highlight: "1 · 3차 정규화 MariaDB + 일별 판매지수 MongoDB 분리 적재"
 tags: [MariaDB, MongoDB, Python]
 notion: https://app.notion.com/p/3e847cb62b37813b9a9bcf05e7be4fc3
+image: /projects/aladin-modeling/05.webp
 ---
 
 ## 개요
@@ -19,12 +20,20 @@ notion: https://app.notion.com/p/3e847cb62b37813b9a9bcf05e7be4fc3
 
 한 권 안에 출판사명 · 저자명 · 카테고리명이 전부 **문자열**로 들어옵니다. 그대로 두면 같은 출판사 이름이 수만 번 반복되고, 표기가 조금만 달라도 다른 출판사가 됩니다. 이 모양을 먼저 파악한 뒤에야 무엇을 나눠야 할지 정할 수 있었습니다.
 
+![알라딘 API 원본 데이터](/projects/aladin-modeling/01.webp)
+
 ## MariaDB 모델링
+
+![개념적 모델링](/projects/aladin-modeling/04.webp)
+
+![논리적 모델링 — ERD](/projects/aladin-modeling/05.webp)
 
 - 도서 · 출판사 · 저자 · 시리즈 · 카테고리를 각각 개체로 보고, 1차 · 3차 정규화를 거쳐 도서는 **ID로만 참조**하게 했습니다. 이름이 바뀌어도 한 곳만 고치면 됩니다.
 - 카테고리는 대 · 중 · 소 3단 테이블로 두고 도서에는 소분류만 붙여, 경로를 중복 저장 없이 조인으로 복원합니다.
 - 도서-저자는 다대다라 중간 테이블의 기본키를 (도서, 저자, **역할**)로 잡았습니다. 한 사람이 같은 책의 지은이이자 옮긴이일 수 있기 때문입니다.
 - ISBN과 상품 ID에 UNIQUE를 걸어 같은 책이 두 번 들어오지 않게 했습니다.
+
+![제약 조건](/projects/aladin-modeling/06.webp)
 
 ## MongoDB — 매일 변하는 판매지수
 
@@ -33,3 +42,5 @@ notion: https://app.notion.com/p/3e847cb62b37813b9a9bcf05e7be4fc3
 ## 시나리오 기반 쿼리
 
 "이번 달 가장 많이 팔린 카테고리"처럼 서비스가 실제로 물어볼 질문을 먼저 적고, ID 기반 집계와 윈도우 함수로 쿼리를 작성했습니다.
+
+![시나리오 및 쿼리](/projects/aladin-modeling/07.webp)

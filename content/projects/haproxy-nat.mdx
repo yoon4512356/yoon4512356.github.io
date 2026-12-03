@@ -9,6 +9,7 @@ summary: HAProxy 2대에 Keepalived를 적용해 Active-Standby 이중화를 설
 highlight: "로드밸런서 1대가 멈춰도 서비스 유지 · 단일 공인 IP로 사설망 외부 통신"
 tags: [Linux, HAProxy, Keepalived, iptables, NAT]
 notion: https://app.notion.com/p/3e847cb62b3781e1b3cef92ffc32545e
+image: /projects/haproxy-nat/01.webp
 ---
 
 ## 개요
@@ -16,6 +17,8 @@ notion: https://app.notion.com/p/3e847cb62b3781e1b3cef92ffc32545e
 교육과정의 첫 프로젝트로, 팀장을 맡아 **한 대가 멈춰도 서비스가 이어지는 구조**를 만들었습니다.
 
 ## 고가용성 이중화
+
+![HAProxy 이중화 및 NAT 설계도](/projects/haproxy-nat/01.webp)
 
 - HAProxy 서버 2대에 Keepalived를 도입해 Active-Standby 구조를 설계했습니다.
 - Active가 중단되면 Standby가 가상 IP를 넘겨받아, 로드밸런서 한 대가 멈춰도 웹 서비스가 유지됩니다.

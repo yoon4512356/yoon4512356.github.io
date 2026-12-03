@@ -9,6 +9,7 @@ summary: Docker Swarm 위 서비스에 cAdvisor · Grafana Alloy로 metric · lo
 highlight: "컨테이너별 metric · log · trace를 한 대시보드로 통합 + 이상 감지 알람"
 tags: [Docker Swarm, cAdvisor, Grafana Alloy, Prometheus, Loki, Tempo, Grafana]
 notion: https://app.notion.com/p/3e847cb62b378154a12bdbbe9413d4b1
+image: /projects/book-swarm/03.webp
 ---
 
 ## 개요
@@ -18,6 +19,12 @@ notion: https://app.notion.com/p/3e847cb62b378154a12bdbbe9413d4b1
 ## 설계 순서
 
 모니터링을 붙이려면 먼저 **무엇이 어디서 어디로 흐르는지** 알아야 했습니다. 애플리케이션 흐름도 → Docker Compose 구성 → Swarm 배치를 차례로 정리한 뒤에야 수집기를 어디에 둘지 정할 수 있었습니다.
+
+![애플리케이션 흐름도](/projects/book-swarm/01.webp)
+
+![Docker Compose 구성](/projects/book-swarm/02.webp)
+
+![Docker Swarm 배치](/projects/book-swarm/03.webp)
 
 ## 모니터링 구성
 
@@ -29,6 +36,10 @@ notion: https://app.notion.com/p/3e847cb62b378154a12bdbbe9413d4b1
 
 - 세 신호를 Grafana 대시보드 하나로 모아, 로그만으로는 찾기 어려운 느린 구간을 한눈에 볼 수 있게 했습니다.
 - Slack 알람을 연동해 화면을 보고 있지 않아도 이상을 알 수 있게 했습니다.
+
+![수집 설정](/projects/book-swarm/04.webp)
+
+![Grafana 컨테이너 메트릭 대시보드](/projects/book-swarm/06.webp)
 
 ## HTTPS 적용
 

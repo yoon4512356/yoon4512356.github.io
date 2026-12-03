@@ -9,6 +9,7 @@ summary: 국토교통부 실거래가 API로 서울 아파트 거래 약 191만 
 highlight: "실거래 약 191만 건 · 일 단위 자동 수집 · 3개월 후 매매가 예측"
 tags: [Python, FastAPI, React, Nginx, MariaDB, MongoDB]
 notion: https://app.notion.com/p/3e847cb62b378128ba11e54adb1503ef
+image: /projects/seoul-apartment/01.webp
 ---
 
 ## 개요
@@ -17,10 +18,16 @@ notion: https://app.notion.com/p/3e847cb62b378128ba11e54adb1503ef
 
 ## 데이터 파이프라인
 
+![서비스 설계도](/projects/seoul-apartment/01.webp)
+
 - 국토교통부 실거래가 API로 서울 아파트 거래 데이터를 수집하고, MariaDB 테이블 구조에 맞게 전처리해 적재했습니다.
 - **하루 한 번** 새 실거래가를 수집 · 저장하도록 파이프라인을 구성해, 약 191만 건의 실거래 데이터와 아파트 상세 정보를 관리했습니다.
 
 ## 예측과 분석
+
+![실거래가 조회 화면](/projects/seoul-apartment/02.webp)
+
+![3개월 후 매매가 예측 화면](/projects/seoul-apartment/03.webp)
 
 - ARIMA로 과거 거래가를 기준으로 3개월 후 매매가를 예측하고, 화면에는 예측값만이 아니라 **과거 흐름과 함께** 보이도록 했습니다.
 - 구별 평균 매매가와 지하철 · 버스 · 학교 같은 생활 인프라가 매매가와 얼마나 같이 움직이는지 분석했습니다.
@@ -29,6 +36,10 @@ notion: https://app.notion.com/p/3e847cb62b378128ba11e54adb1503ef
 |---|---|
 | 투자 | 강남구 23.3억 → +5.1% 예측 (비싸고 더 오름) · 성동구 14.2억 → +3.2% |
 | 실수요 | 강서구 7.8억, 버스정류장 817개(4위) · 학교 80개, +1.6% 예측 |
+
+![구별 아파트 평균 매매가](/projects/seoul-apartment/04.webp)
+
+![인프라와 매매가의 상관 관계](/projects/seoul-apartment/05.webp)
 
 ## 배운 점
 
