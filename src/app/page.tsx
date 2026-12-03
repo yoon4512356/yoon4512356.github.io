@@ -73,28 +73,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* About */}
-      <section id="about">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <SectionTitle delay={BLUR_FADE_DELAY * 3}>About</SectionTitle>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <p className="text-pretty leading-relaxed text-muted-foreground">
-              {DATA.summary}
-            </p>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4.5}>
-            <div className="flex flex-col gap-2 pt-2">
-              <span className="text-sm font-semibold">Engineering Focus</span>
-              <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
-                {DATA.focus.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </div>
-          </BlurFade>
-        </div>
-      </section>
-
       {/* Education & Training */}
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-6">

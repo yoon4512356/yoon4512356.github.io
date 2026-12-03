@@ -13,15 +13,7 @@ export const DATA = {
   location: "Seoul, Korea",
   role: "Infra / DevOps Engineer",
   description:
-    "멈춘 것을 끄기보다, 왜 멈췄는지 먼저 보는 인프라 엔지니어입니다.",
-  summary:
-    "더존 클라우드 DX Academy에서 6번의 프로젝트를 거치며 Linux 서버 이중화부터 Docker Swarm, 온프레미스 Kubernetes, AWS EKS까지 한 단계씩 올라왔습니다. 최종 프로젝트에서는 하나의 서비스를 Docker → Kubernetes → AWS로 세 번 옮기며 CI/CD 보안 관문, GitOps, 재해복구를 설계하고 실제로 돌려서 검증했습니다. 문제가 생기면 우회하기보다 원인을 확인하고 필요한 만큼만 고치며, 제 작업의 완료 기준은 설정이 아니라 동작 확인입니다.",
-  focus: [
-    "보안 관문을 갖춘 GitOps 배포 (SonarQube · Trivy · OWASP ZAP → ArgoCD)",
-    "Kubernetes 운영과 서비스별 배포 전략 (NetworkPolicy, Argo Rollouts Canary · Blue/Green)",
-    "AWS 이관과 재해복구 설계·실측 (EKS, RDS PITR, 교차 리전 재구축)",
-    "병목 추적과 성능 개선 (Performance Insights, k6 부하 테스트, Karpenter)",
-  ],
+    "온프레미스 Kubernetes부터 AWS EKS까지, 안정적으로 돌아가는 인프라를 설계하고 운영하는 엔지니어입니다.",
   avatarUrl: "/me.png", // public/me.png 에 프로필 사진을 넣으면 표시됩니다 (없으면 이니셜)
 
   skillGroups: [
