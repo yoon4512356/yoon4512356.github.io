@@ -46,7 +46,7 @@ image: /projects/dangdang/24.webp
 
 ### 아키텍처
 
-![Kubernetes 설계도](/projects/dangdang/k8s-architecture-hd.webp "wide")
+![Kubernetes 설계도](/projects/dangdang/k8s-architecture-hd.webp)
 
 ### 주요 수행 내용
 
@@ -93,6 +93,6 @@ image: /projects/dangdang/24.webp
 ## 트러블슈팅
 
 - **부하 테스트 성능 개선**<br />
-  <span className="text-muted-foreground">Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀어서 전체 응답 p95를 4.2초 → 0.14초로, 최고 처리량을 1,004 → 1,984 RPS(1.98배)로 개선했고, 서비스별로는 recipe p95가 27.6초 → 0.5초로 줄었습니다.</span>
+  <span className="text-muted-foreground">Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀었습니다. 전체 응답 p95를 4.2초 → 0.14초로, 최고 처리량을 1,004 → 1,984 RPS(1.98배)로 개선했습니다.</span>
 - **ZAP 스캔이 멈춰 파이프라인 전체가 묶임**<br />
   <span className="text-muted-foreground">원인(로그인 정보 저장 서버 장애)을 찾아 담당 팀원에게 공유하고, 파이프라인에 360초 timeout과 원인 로그를 남기고 종료 코드에 따라 실패로 처리되도록 수정했습니다.</span>
