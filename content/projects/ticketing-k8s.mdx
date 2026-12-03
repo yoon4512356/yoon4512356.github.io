@@ -42,8 +42,3 @@ image: /projects/ticketing-k8s/02.webp
 ![CI/CD 설계도](/projects/ticketing-k8s/06.webp)
 
 ![배포 전략](/projects/ticketing-k8s/07.webp)
-
-## 배운 점
-
-- etcd는 과반이 살아 있어야 쓰기가 되므로 3대가 적정하지만, 물리 PC가 2대라 한쪽에 2대가 몰리는 한계가 있었습니다. 고가용성은 VM 수가 아니라 **물리 장애 범위**로 따져야 한다는 걸 배웠습니다.
-- 배포 방식은 하나로 통일하기보다 **서비스가 무엇을 잃으면 안 되는지**에 따라 달라져야 합니다.
