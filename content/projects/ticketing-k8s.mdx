@@ -14,20 +14,20 @@ image: /projects/ticketing-k8s/02.webp
 
 ## 개요
 
-티켓팅 서비스를 온프레미스 Kubernetes에 올리면서, 외부 트래픽이 DB에 직접 닿는 경로를 막고 검사를 통과한 코드만 배포되는 파이프라인을 세운 프로젝트입니다.
+티켓팅 서비스를 온프레미스 Kubernetes에 올렸습니다.
 
 ## 아키텍처
 
 ![인프라 설계도 (최종)](/projects/ticketing-k8s/02.webp)
 
-외부 etcd 3대 + 컨트롤 플레인 3대로 클러스터를 구성하고, 앞단 HAProxy로 API 요청을 분산했습니다.
+외부 etcd 3대 + 컨트롤 플레인 3대 + 데이터 플레인 5대로 클러스터를 구성하고, 앞단 HAProxy로 API 요청을 분산했습니다.
 
 ## 주요 수행 내용
 
 - **NetworkPolicy 설계**<br />
   <span className="text-muted-foreground">frontend · backend · db를 네임스페이스로 나누고 default-deny 기반으로 필요한 경로만 열어 외부 → DB 직접 접근을 차단했습니다.</span>
-- **Egress 정책**<br />
-  <span className="text-muted-foreground">파드 탈취 시 데이터 유출을 막기 위해 실제 아웃바운드 연결을 분석해 필요한 경로만 허용했습니다.</span>
+- **Sealed Secrets**<br />
+  <span className="text-muted-foreground">민감 정보(Secret)를 Sealed Secrets로 암호화해 Git에 올려도 내용이 드러나지 않게 하고, 클러스터 안의 컨트롤러만 복호화하도록 했습니다.</span>
 - **CI/CD 파이프라인**<br />
   <span className="text-muted-foreground">GitLab CI로 SonarQube 정적 분석 → 이미지 빌드 → Trivy 취약점 스캔 → manifest 갱신 4단계를 구성했습니다.</span>
 - **GitOps 배포**<br />
