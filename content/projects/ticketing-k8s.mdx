@@ -12,15 +12,11 @@ notion: https://app.notion.com/p/3e847cb62b37812c9f66ef4d21617857
 image: /projects/ticketing-k8s/02.webp
 ---
 
-## 개요
-
-티켓팅 서비스를 온프레미스 Kubernetes에 올렸습니다.
-
 ## 아키텍처
 
 ![인프라 설계도 (최종)](/projects/ticketing-k8s/02.webp)
 
-외부 etcd 3대 + 컨트롤 플레인 3대 + 데이터 플레인 5대로 클러스터를 구성하고, 앞단 HAProxy로 API 요청을 분산했습니다.
+Proxmox 물리 서버 2대 위에 VM으로 외부 etcd 3대 + 컨트롤 플레인 3대 + 데이터 플레인 5대를 구성하고, 앞단 HAProxy로 API 요청을 분산했습니다.
 
 ## 주요 수행 내용
 
