@@ -51,7 +51,7 @@ image: /projects/dangdang/24.webp
 ### 주요 수행 내용
 
 - **보안 관문 CI/CD**<br />
-  <span className="text-muted-foreground">Jenkins에 SonarQube(정적 분석) · Trivy(이미지 스캔) · OWASP ZAP(실행 중 점검) 세 관문을 두고, 바뀐 서비스만 빌드하도록 했습니다.</span>
+  <span className="text-muted-foreground">Jenkins에 SonarQube(정적 코드 분석) · Trivy(이미지 스캔) · OWASP ZAP(동적 코드 분석) 세 관문을 두고, 바뀐 서비스만 빌드하도록 했습니다.</span>
 - **GitOps 배포**<br />
   <span className="text-muted-foreground">CI는 manifest 저장소에 커밋 SHA 이미지 태그만 커밋하고, 클러스터 반영은 ArgoCD만 하도록 해 CI의 클러스터 쓰기 권한을 0으로 만들었습니다.</span>
 - **OWASP ZAP 인증 스캔**<br />
