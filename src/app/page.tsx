@@ -7,7 +7,7 @@ import { DATA } from "@/data/resume";
 import Link from "next/link";
 import ContactSection from "@/components/section/contact-section";
 import ProjectsSection from "@/components/section/projects-section";
-import { ArrowUpRight, Award, Trophy } from "lucide-react";
+import { ArrowUpRight, Award, Trophy, GraduationCap, BookOpen } from "lucide-react";
 import { SectionPill } from "@/components/section-pill";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -30,7 +30,7 @@ export default function Page() {
             <div className="gap-3 flex flex-col order-2 md:order-1">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
+                className="text-2xl font-semibold tracking-tighter sm:text-3xl lg:text-4xl"
                 yOffset={8}
                 text={`안녕하세요, ${DATA.name}입니다`}
               />
@@ -72,34 +72,24 @@ export default function Page() {
           <div className="flex flex-col gap-8">
             {DATA.education.map((education, index) => (
               <BlurFade key={education.school} delay={BLUR_FADE_DELAY * 6 + index * 0.05}>
-                <Link
-                  href={education.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-x-3 justify-between group"
-                >
+                <div className="flex items-center gap-x-3 justify-between">
                   <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
+                    <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
+                      {education.type === "university" ? (
+                        <GraduationCap className="size-4 md:size-5 text-muted-foreground" />
+                      ) : (
+                        <BookOpen className="size-4 md:size-5 text-muted-foreground" />
+                      )}
+                    </div>
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        {education.school}
-                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                      </div>
+                      <div className="font-semibold leading-none">{education.school}</div>
                       <div className="text-sm text-muted-foreground">{education.degree}</div>
                     </div>
                   </div>
                   <div className="text-xs tabular-nums text-muted-foreground text-right flex-none">
                     {education.start} - {education.end}
                   </div>
-                </Link>
+                </div>
               </BlurFade>
             ))}
           </div>

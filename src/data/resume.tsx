@@ -78,7 +78,8 @@ export const DATA = {
   ],
 
   contact: {
-    email: "", // 이메일을 넣으면 Contact 섹션과 하단 메뉴에 표시됩니다
+    email: "", // TODO: 이메일
+    tel: "", // TODO: 전화번호 (예: 010-0000-0000)
     social: {
       GitHub: {
         name: "GitHub",
@@ -98,6 +99,7 @@ export const DATA = {
   education: [
     {
       school: "더존 클라우드 DX Academy",
+      type: "training",
       href: "https://www.douzone.com",
       degree: "클라우드 인프라 과정 수료 · 프로젝트 6회",
       logoUrl: "",
@@ -105,15 +107,8 @@ export const DATA = {
       end: "2026.08",
     },
     {
-      school: "AWS Architecting on AWS",
-      href: "https://aws.amazon.com/training/classroom/architecting-on-aws/",
-      degree: "AWS 공인 교육과정 이수",
-      logoUrl: "",
-      start: "2026.06",
-      end: "2026.06",
-    },
-    {
       school: "KH정보교육원",
+      type: "training",
       href: "https://www.iei.or.kr",
       degree: "정보시스템 구축/운영 기반 정보보안 전문가 양성과정 수료",
       logoUrl: "",
@@ -122,6 +117,7 @@ export const DATA = {
     },
     {
       school: "한국방송통신대학교",
+      type: "university",
       href: "https://www.knou.ac.kr",
       degree: "컴퓨터과학과 학사 (편입/졸업)",
       logoUrl: "",
