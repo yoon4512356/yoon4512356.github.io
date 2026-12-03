@@ -24,6 +24,7 @@ export default function ProjectsSection() {
               role={p.role}
               tags={p.tags}
               image={p.image}
+              demo={p.demo}
             />
           </BlurFade>
         ))}

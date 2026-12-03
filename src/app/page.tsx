@@ -25,8 +25,8 @@ export default function Page() {
     <main className="min-h-dvh flex flex-col gap-14 relative">
       {/* Hero */}
       <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+        <div className="relative left-1/2 -translate-x-1/2 w-[min(1040px,calc(100vw-3rem))] flex md:justify-center">
+          <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8 md:w-fit">
             <BlurFade delay={BLUR_FADE_DELAY} className="shrink-0">
               <Avatar className="size-24 md:size-28 border rounded-full shadow-lg ring-4 ring-muted">
                 <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />

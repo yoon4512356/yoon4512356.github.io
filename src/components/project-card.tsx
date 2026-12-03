@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight, CalendarDays, UserRound } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Globe, UserRound } from "lucide-react";
 import { formatRole } from "@/lib/utils";
 import Link from "next/link";
 
@@ -15,14 +15,13 @@ interface Props {
   highlight?: string;
   tags: readonly string[];
   image?: string;
+  demo?: string;
 }
 
-export function ProjectCard({ slug, title, category, summary, period, team, role, highlight, tags, image }: Props) {
+export function ProjectCard({ slug, title, category, summary, period, team, role, highlight, tags, image, demo }: Props) {
   return (
-    <Link
-      href={`/projects/${slug}/`}
-      className="group flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 hover:ring-muted transition-all duration-200"
-    >
+    <div className="group relative flex flex-col h-full border border-border rounded-xl overflow-hidden hover:ring-2 hover:ring-muted transition-all duration-200">
+      <Link href={`/projects/${slug}/`} className="absolute inset-0 z-0" aria-label={`${title} 자세히 보기`} />
       <div className="relative shrink-0">
         {image ? (
           <img src={image} alt={title} className="w-full h-36 object-cover bg-muted" />
@@ -35,7 +34,20 @@ export function ProjectCard({ slug, title, category, summary, period, team, role
       <div className="p-5 flex flex-col gap-3 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
-            <span className="w-fit rounded-md bg-foreground text-background text-[11px] font-semibold px-2 py-0.5 mb-0.5">{category}</span>
+            <div className="flex items-center gap-1.5 mb-0.5">
+              <span className="w-fit rounded-md bg-foreground text-background text-[11px] font-semibold px-2 py-0.5">{category}</span>
+              {demo && (
+                <a
+                  href={demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative z-10 inline-flex items-center gap-1 rounded-md bg-foreground text-background text-[11px] font-semibold px-2 py-0.5 hover:opacity-80 transition-opacity"
+                >
+                  <Globe className="size-3" />
+                  Website
+                </a>
+              )}
+            </div>
             <h3 className="font-semibold leading-snug">{title}</h3>
             <div className="flex flex-col gap-0.5 pt-0.5 text-xs text-muted-foreground">
               <span className="flex items-start gap-1.5">
@@ -64,6 +76,6 @@ export function ProjectCard({ slug, title, category, summary, period, team, role
           자세히 보기 →
         </span>
       </div>
-    </Link>
+    </div>
   );
 }
