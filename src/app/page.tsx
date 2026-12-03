@@ -47,12 +47,12 @@ export default function Page() {
               </BlurFade>
             </div>
           </div>
-          <BlurFade delay={BLUR_FADE_DELAY * 2} className="-mt-3">
-            <div className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2">
+          <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2">
+            <div className="flex flex-wrap sm:flex-nowrap gap-1.5">
               {DATA.heroSkills.map((skill) => (
                 <span
                   key={skill}
-                  className="shrink-0 h-8 px-3 gap-1.5 text-xs sm:h-9 sm:px-3.5 sm:text-sm inline-flex items-center rounded-full border border-foreground bg-background text-foreground font-medium"
+                  className="shrink-0 h-8 px-3 gap-1.5 text-xs sm:text-[13px] inline-flex items-center rounded-full border border-foreground bg-background text-foreground font-medium"
                 >
                   <SkillChipIcon name={skill} />
                   {skill}

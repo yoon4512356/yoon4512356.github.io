@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { House } from "lucide-react";
 
 const ITEMS = [
   { id: "about", label: "About" },
@@ -56,6 +57,7 @@ export default function Sidebar() {
                 active === item.id ? "w-8 bg-foreground" : "w-4 bg-muted-foreground/50"
               )}
             />
+            {item.id === "about" && <House className="size-4" />}
             {item.label}
           </Link>
         ))}
@@ -64,7 +66,8 @@ export default function Sidebar() {
       {/* 태블릿 · 모바일: 상단 메뉴 */}
       <nav className="xl:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex gap-5 text-sm">
         {ITEMS.map((item) => (
-          <Link key={item.id} href={`/#${item.id}`} className={linkCls(item.id)}>
+          <Link key={item.id} href={`/#${item.id}`} className={cn("inline-flex items-center gap-1.5", linkCls(item.id))}>
+            {item.id === "about" && <House className="size-4" />}
             {item.label}
           </Link>
         ))}
