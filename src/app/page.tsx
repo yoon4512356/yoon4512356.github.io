@@ -6,9 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import ContactSection from "@/components/section/contact-section";
-import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
-import { ArrowUpRight, Award } from "lucide-react";
+import { ArrowUpRight, Award, Trophy } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -140,7 +139,7 @@ export default function Page() {
       {/* Certifications */}
       <section id="certifications">
         <div className="flex min-h-0 flex-col gap-y-6">
-          <SectionTitle delay={BLUR_FADE_DELAY * 7}>Certifications</SectionTitle>
+          <SectionTitle delay={BLUR_FADE_DELAY * 7}>Certifications & Awards</SectionTitle>
           <div className="flex flex-col gap-6">
             {DATA.certifications.map((cert, index) => {
               const inner = (
@@ -174,6 +173,22 @@ export default function Page() {
                 </BlurFade>
               );
             })}
+            {DATA.awards.map((award, index) => (
+              <BlurFade key={award.name} delay={BLUR_FADE_DELAY * 8.5 + index * 0.05}>
+                <div className="flex items-center gap-x-3 justify-between">
+                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                    <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
+                      <Trophy className="size-4 md:size-5 text-muted-foreground" />
+                    </div>
+                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                      <div className="font-semibold leading-none">{award.name}</div>
+                      <div className="text-sm text-muted-foreground">{award.issuer}</div>
+                    </div>
+                  </div>
+                  <div className="text-xs tabular-nums text-muted-foreground flex-none">{award.date}</div>
+                </div>
+              </BlurFade>
+            ))}
           </div>
         </div>
       </section>
@@ -206,12 +221,6 @@ export default function Page() {
       <section id="projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
-        </BlurFade>
-      </section>
-
-      <section id="hackathons">
-        <BlurFade delay={BLUR_FADE_DELAY * 13}>
-          <HackathonsSection />
         </BlurFade>
       </section>
 

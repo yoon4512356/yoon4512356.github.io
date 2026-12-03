@@ -3,6 +3,7 @@ import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
+  const email: string = DATA.contact.email;
   return (
     <div className="border rounded-xl p-10 relative">
       <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
@@ -22,20 +23,33 @@ export default function ContactSection() {
       <div className="relative flex flex-col items-center gap-4 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Get in Touch</h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          채용이나 프로젝트 관련 문의는 이메일로 연락해 주세요.
+          프로젝트 전체 기록은 Notion 포트폴리오에서 더 자세히 보실 수 있습니다.
         </p>
         <div className="flex flex-col sm:flex-row gap-2 text-sm">
-          <Link href={`mailto:${DATA.contact.email}`} className="text-blue-500 hover:underline underline-offset-4">
-            {DATA.contact.email}
-          </Link>
-          <span className="hidden sm:inline text-muted-foreground">·</span>
+          {email && (
+            <>
+              <Link href={`mailto:${email}`} className="text-blue-500 hover:underline underline-offset-4">
+                {email}
+              </Link>
+              <span className="hidden sm:inline text-muted-foreground">·</span>
+            </>
+          )}
           <Link
             href={DATA.contact.social.GitHub.url}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-500 hover:underline underline-offset-4"
           >
-            github.com/yoon4512356
+            GitHub
+          </Link>
+          <span className="hidden sm:inline text-muted-foreground">·</span>
+          <Link
+            href={DATA.contact.social.Notion.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-500 hover:underline underline-offset-4"
+          >
+            Notion 포트폴리오
           </Link>
         </div>
       </div>

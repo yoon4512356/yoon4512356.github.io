@@ -1,0 +1,44 @@
+---
+title: 티켓팅 서비스 — Kubernetes 클러스터 보안 · CI/CD 구축
+order: 2
+period: "2026.06.04 - 2026.06.17"
+team: "3명"
+role: "NetworkPolicy 설계 · CI/CD 구축"
+summary: 3-tier를 네임스페이스로 나누고 default-deny NetworkPolicy로 외부에서 DB로 바로 닿는 경로를 막았습니다. GitLab CI와 ArgoCD로 검사를 통과한 이미지만 배포되는 GitOps를 구성했습니다.
+highlight: "외부 → DB 직접 접근 경로 차단 · push 한 번으로 보안 검사 통과 이미지만 배포"
+tags: [Kubernetes, NetworkPolicy, GitLab CI, ArgoCD, SonarQube, Trivy, Sealed Secrets, HAProxy, etcd]
+notion: https://app.notion.com/p/3e847cb62b37812c9f66ef4d21617857
+---
+
+## 개요
+
+외부에서 들어온 트래픽이 프론트엔드를 거쳐 DB에 직접 닿는 경로를 막고, 검사를 통과한 코드만 배포되는 파이프라인을 세운 프로젝트입니다.
+
+## 클러스터 구성
+
+- **외부 etcd 3대 + 컨트롤 플레인 3대**로 구성하고, 앞단 HAProxy로 API 요청을 나눴습니다. etcd를 컨트롤 플레인과 분리해 클러스터 DB의 고장 범위를 따로 떼어냈습니다.
+- etcd는 Raft 과반(3대 중 2대)이 기록해야 쓰기가 확정되므로, 4대로 늘려도 견디는 고장 수는 1대로 같습니다. 그래서 홀수인 3대로 두었습니다.
+- **한계:** 물리 PC가 2대라 한쪽에 etcd 2대가 몰릴 수밖에 없었고, 그 PC가 멈추면 과반이 깨집니다. VM 배치로는 풀 수 없고 물리 장비 3대가 필요한 문제라는 점을 기록했습니다.
+
+## NetworkPolicy
+
+- frontend · backend · db 3-tier를 네임스페이스로 분리하고 **default-deny**를 기본으로 필요한 경로만 열었습니다.
+- 파드가 탈취됐을 때 외부로 데이터가 새는 것을 막기 위해 각 파드의 실제 아웃바운드 연결을 분석한 뒤, 필요한 경로만 허용하는 **Egress 정책**까지 적용했습니다.
+
+## CI/CD — 4단계 파이프라인 + GitOps
+
+GitLab CI: SonarQube 정적 분석 → 이미지 빌드 → Trivy 취약점 스캔 → manifest 자동 갱신
+
+- ArgoCD가 manifest 저장소를 감지해 클러스터에 반영하는 GitOps로, 코드 push 한 번이면 배포까지 가되 **검사를 통과한 것만** 넘어가도록 관문을 뒀습니다.
+- 민감 정보는 Sealed Secrets로 암호화해 Git에 올려도 내용이 드러나지 않게 했습니다.
+
+## 배포 전략 — 서비스 특성에 따라 분리
+
+| 서비스 | 전략 | 이유 |
+|---|---|---|
+| 결제 | Blue/Green | 사전 검증 후 한 번에 전환, 문제 시 수초 내 롤백 |
+| 티켓 예약 | Recreate | 신 · 구 버전이 동시에 뜨면 같은 좌석이 두 번 처리될 수 있음 |
+
+## 배운 점
+
+배포 방식은 하나로 통일하는 것이 아니라 서비스가 무엇을 잃으면 안 되는지에 따라 달라져야 한다는 걸 배웠습니다. 이 파이프라인은 이후 최종 프로젝트에서 동적 분석과 staging → production 승격 구조로 확장했습니다.

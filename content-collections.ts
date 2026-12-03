@@ -21,6 +21,7 @@ const projects = defineCollection({
     image: z.string().optional(),
     github: z.string().optional(),
     demo: z.string().optional(),
+    notion: z.string().optional(),
     content: z.string(),
   }),
   transform: async (document, context) => {

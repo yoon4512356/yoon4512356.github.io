@@ -1,0 +1,38 @@
+---
+title: 도서 정보 제공 서비스 — Docker Swarm 배포와 통합 모니터링
+order: 3
+period: "2026.04.27 - 2026.05.15"
+team: "3명 · 팀장"
+role: "모니터링 컨테이너화 · 서비스 구축"
+summary: Docker Swarm 위 서비스에 cAdvisor · Grafana Alloy로 metric · log · trace를 수집해 Prometheus · Loki · Tempo에 저장하고, Grafana 한 화면으로 모아 Slack 알람을 연결했습니다.
+highlight: "컨테이너별 metric · log · trace를 한 대시보드로 통합 + 이상 감지 알람"
+tags: [Docker Swarm, Prometheus, Loki, Tempo, Grafana, Grafana Alloy, cAdvisor, HAProxy, OpenSSL]
+notion: https://app.notion.com/p/3e847cb62b378154a12bdbbe9413d4b1
+---
+
+## 개요
+
+팀장으로서 도서 정보 서비스를 Docker Swarm 멀티 노드에 배포하고, 컨테이너가 늘어나도 어디가 느린지 바로 찾을 수 있는 관측 환경을 만든 프로젝트입니다.
+
+## 설계 순서
+
+모니터링을 붙이려면 먼저 **무엇이 어디서 어디로 흐르는지** 알아야 했습니다. 애플리케이션 흐름도 → Docker Compose 구성 → Swarm 배치를 차례로 정리한 뒤에야 수집기를 어디에 둘지 정할 수 있었습니다.
+
+## 모니터링 구성
+
+| 신호 | 수집 | 저장 |
+|---|---|---|
+| Metric (컨테이너 CPU · 메모리 · 네트워크) | cAdvisor | Prometheus |
+| Log | Grafana Alloy | Loki |
+| Trace | Grafana Alloy | Tempo |
+
+- 세 신호를 Grafana 대시보드 하나로 모아, 로그만으로는 찾기 어려운 느린 구간을 한눈에 볼 수 있게 했습니다.
+- Slack 알람을 연동해 화면을 보고 있지 않아도 이상을 알 수 있게 했습니다.
+
+## HTTPS 적용
+
+OpenSSL로 SSL/TLS 인증서를 생성해 HAProxy에 적용하고, 전체 서비스를 HTTPS로 묶었습니다.
+
+## 배운 점
+
+수집기를 붙이는 것보다 서비스의 흐름을 먼저 그리는 것이 모니터링 설계의 출발점이라는 걸 배웠습니다. 이때 구성한 Alloy · Prometheus · Grafana 경험을 최종 프로젝트의 Kubernetes · AWS 관측 구성으로 이어갔습니다.

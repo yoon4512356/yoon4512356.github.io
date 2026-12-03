@@ -1,0 +1,29 @@
+---
+title: HAProxy 이중화와 NAT 네트워크 구축 (첫 프로젝트)
+order: 6
+period: "2026.03.01 - 2026.03.25"
+team: "3명 · 팀장"
+role: "HAProxy 이중화 설계 · NAT 구축"
+summary: HAProxy 2대에 Keepalived를 적용해 Active-Standby 이중화를 설계하고, iptables DNAT · MASQUERADE로 내부망과 외부망을 분리했습니다.
+highlight: "로드밸런서 1대가 멈춰도 서비스 유지 · 단일 공인 IP로 사설망 외부 통신"
+tags: [Linux, HAProxy, Keepalived, iptables, NAT]
+notion: https://app.notion.com/p/3e847cb62b3781e1b3cef92ffc32545e
+---
+
+## 개요
+
+교육과정의 첫 프로젝트로, 팀장을 맡아 **한 대가 멈춰도 서비스가 이어지는 구조**를 만들었습니다.
+
+## 고가용성 이중화
+
+- HAProxy 서버 2대에 Keepalived를 도입해 Active-Standby 구조를 설계했습니다.
+- Active가 중단되면 Standby가 가상 IP를 넘겨받아, 로드밸런서 한 대가 멈춰도 웹 서비스가 유지됩니다.
+
+## NAT로 내부망 · 외부망 분리
+
+- NAT 서버를 구축해 내부망과 외부망을 분리했습니다.
+- iptables **DNAT**으로 외부 요청을 내부 서버로 전달하고, **MASQUERADE**로 사설망 서버들이 단일 공인 IP로 외부와 통신하도록 정책을 설정했습니다.
+
+## 배운 점
+
+이후 프로젝트에서 Kubernetes API 앞단 HAProxy, Swarm 서비스의 HTTPS 종단 등으로 다시 쓰게 된 기반 경험이었습니다.
