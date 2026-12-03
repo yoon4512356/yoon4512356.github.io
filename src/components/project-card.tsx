@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight, CalendarDays, UserRound, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, UserRound } from "lucide-react";
+import { formatRole } from "@/lib/utils";
 import Link from "next/link";
 
 interface Props {
@@ -30,22 +31,16 @@ export function ProjectCard({ slug, title, category, summary, period, team, role
             {"// architecture diagram"}
           </div>
         )}
-        <div className="absolute top-2 left-2">
-          <Badge className="flex items-center gap-1 text-[11px] bg-black text-white">
-            <Users className="size-3" />
-            팀 {team}
-          </Badge>
-        </div>
       </div>
       <div className="p-5 flex flex-col gap-3 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-medium text-muted-foreground">{category}</span>
+            <span className="w-fit rounded-md bg-foreground text-background text-[11px] font-semibold px-2 py-0.5 mb-0.5">{category}</span>
             <h3 className="font-semibold leading-snug">{title}</h3>
             <div className="flex flex-col gap-0.5 pt-0.5 text-xs text-muted-foreground">
               <span className="flex items-start gap-1.5">
                 <UserRound className="size-3.5 mt-px shrink-0" />
-                {role}
+                {formatRole(role, team)}
               </span>
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-3.5 shrink-0" />
@@ -56,9 +51,6 @@ export function ProjectCard({ slug, title, category, summary, period, team, role
           <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden />
         </div>
         <p className="text-xs flex-1 leading-relaxed text-muted-foreground text-pretty">{summary}</p>
-        {highlight && (
-          <p className="text-xs font-medium border-l-2 border-primary pl-2">{highlight}</p>
-        )}
         {tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">
             {tags.map((tag) => (
