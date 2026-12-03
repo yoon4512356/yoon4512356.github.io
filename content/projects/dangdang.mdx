@@ -15,16 +15,18 @@ image: /projects/dangdang/24.webp
 
 ## 개요
 
-당뇨병 환자와 전단계 인구에게 "먹지 마세요" 대신 **먹으려는 것과 가장 가까우면서 당이 더 낮은 대안**을 제시하는 저당 레시피 · 상품 추천 · 식단 관리 서비스입니다. 하나의 서비스를 **Docker → 온프레미스 Kubernetes → AWS** 세 단계로 옮기며, 같은 기능을 세 가지 환경에서 다시 세웠습니다.
+저당 식단 관리 서비스로, 먹으려는 음식과 가장 비슷하면서 당이 더 낮은 레시피와 상품을 추천해 줍니다. 하나의 서비스를 Docker → 온프레미스 Kubernetes → AWS 세 단계 옮겼습니다.
 
-## 아키텍처
+## 1. Docker (07.07 ~ 07.22)
 
-![AWS 아키텍처](/projects/dangdang/24.webp)
+### 아키텍처
 
-EKS 위에서 11개 서비스가 동작하고, 이벤트 처리는 Outbox → EventBridge → SQS → Lambda로, 데이터는 RDS(PostgreSQL · pgvector)와 S3에 둡니다.
+![Docker 설계도](/projects/dangdang/08.webp)
 
-## 주요 수행 내용
+### 주요 수행 내용
 
+- **서비스 분리**<br />
+  <span className="text-muted-foreground">사진 분석 · 챗봇 · 검색처럼 부하 성격이 다른 기능이 서로 영향을 주지 않도록 11개 서비스로 나눴습니다.</span>
 - **데이터 수집 · DB 설계**<br />
   <span className="text-muted-foreground">크롤링 · 공공 API로 레시피 1,712건 · 상품 2,165건을 적재하고, 운영 DB 49개 테이블 중 레시피 · 상품 21개를 설계했습니다.</span>
 - **RAG 챗봇**<br />
@@ -33,12 +35,56 @@ EKS 위에서 11개 서비스가 동작하고, 이벤트 처리는 Outbox → Ev
   <span className="text-muted-foreground">점수 합산 방식을 순위 융합(RRF) · 식품유형 온톨로지 · 코사인 임계값으로 바꿔 정확도를 78.5%에서 96.2%로 올렸습니다.</span>
 - **Kafka 수집 파이프라인**<br />
   <span className="text-muted-foreground">커서 증분 · 중복 방지 3중화 · DLQ로 유실 없이 재처리되는 레시피 수집 파이프라인을 만들었습니다.</span>
-- **보안 관문 GitOps**<br />
-  <span className="text-muted-foreground">Jenkins에 SonarQube · Trivy · OWASP ZAP 관문을 두고, CI는 이미지 태그만 커밋해 ArgoCD가 배포하도록 했습니다.</span>
+
+![상품 매칭 정확도 78.5% → 96.2%](/projects/dangdang/14.webp)
+
+## 2. Kubernetes (07.22 ~ 08.05)
+
+### 아키텍처
+
+![Kubernetes 설계도](/projects/dangdang/18.webp)
+
+### 주요 수행 내용
+
+- **보안 관문 CI/CD**<br />
+  <span className="text-muted-foreground">Jenkins에 SonarQube(정적 분석) · Trivy(이미지 스캔) · OWASP ZAP(실행 중 점검) 세 관문을 두고, 바뀐 서비스만 빌드하도록 했습니다.</span>
+- **GitOps 배포**<br />
+  <span className="text-muted-foreground">CI는 manifest 저장소에 커밋 SHA 이미지 태그만 커밋하고, 클러스터 반영은 ArgoCD만 하도록 해 CI의 클러스터 쓰기 권한을 0으로 만들었습니다.</span>
+- **OWASP ZAP 인증 스캔**<br />
+  <span className="text-muted-foreground">OpenAPI 기반 인증 active scan으로 로그인 뒤 경로까지 점검해 8개 서비스에서 High · Medium 0건을 확인했습니다.</span>
 - **서비스별 배포 전략**<br />
   <span className="text-muted-foreground">11개 서비스 특성에 맞춰 Argo Rollouts Canary · Blue/Green을 나눠 적용했습니다.</span>
-- **AWS 이관 · 재해복구**<br />
-  <span className="text-muted-foreground">Kafka를 EventBridge · SQS · Lambda로 나눠 옮기고, RDS PITR · Velero · 오사카 리전 재구축으로 DR을 설계하고 실측했습니다.</span>
+
+![CI/CD 파이프라인](/projects/dangdang/19.webp)
+
+![서비스별 배포 전략 — Canary vs Blue/Green](/projects/dangdang/23.webp)
+
+## 3. AWS (08.05 ~ 08.20)
+
+### 아키텍처
+
+![AWS 설계도](/projects/dangdang/24.webp)
+
+### 주요 수행 내용
+
+- **이벤트 파이프라인 이관**<br />
+  <span className="text-muted-foreground">Kafka가 맡던 일을 Outbox · EventBridge · SQS · Lambda로 책임별로 나눠 옮겼습니다.</span>
+- **Lambda 동시 처리와 상한**<br />
+  <span className="text-muted-foreground">사진 분석 동시 처리를 3에서 42로 늘리고(200건 20초, 오류 0), maximum_concurrency 200 상한으로 다른 함수가 멈추지 않게 했습니다.</span>
+- **관계형 데이터 이관**<br />
+  <span className="text-muted-foreground">짧은 writer freeze 후 pg_dump / pg_restore로 RDS에 옮기고, 행 수 · 최대 ID · 체크섬을 비교했습니다.</span>
+- **재해복구 설계 · 실측**<br />
+  <span className="text-muted-foreground">데이터 사고 · 플랫폼 사고 · 리전 상실로 나눠 RDS PITR · Velero · 오사카 리전 재구축을 설계하고, 리전 재구축을 21분에 실측했습니다.</span>
+- **성능 개선**<br />
+  <span className="text-muted-foreground">k6 부하 테스트에서 병목 쿼리를 찾아 p95를 4.2초에서 0.14초로, 최고 처리량을 1.98배로 올렸습니다.</span>
+- **오토스케일러 비교**<br />
+  <span className="text-muted-foreground">스팟 회수 주입 상황에서 Cluster Autoscaler와 Karpenter를 비교해 Karpenter를 선택했습니다.</span>
+
+![이벤트 파이프라인 — Outbox → EventBridge → SQS → Lambda](/projects/dangdang/25.webp)
+
+![재해복구 시나리오](/projects/dangdang/31.webp)
+
+![오사카 리전 재구축 실측 — 21분](/projects/dangdang/34.webp)
 
 ## 핵심 성과
 
@@ -54,20 +100,6 @@ EKS 위에서 11개 서비스가 동작하고, 이벤트 처리는 Outbox → Ev
 
 - **부하 테스트 p95 4.2초** — Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀었습니다.
 - **ZAP 스캔이 멈춰 파이프라인 전체가 묶임** — 경로를 점검에서 빼는 대신 원인(로그인 정보 저장 서버 장애)을 찾아 공유하고, 360초 timeout과 종료 코드 분기를 넣었습니다.
-
-## 설계 자료
-
-![CI/CD 파이프라인](/projects/dangdang/19.webp)
-
-![서비스별 배포 전략 — Canary vs Blue/Green](/projects/dangdang/23.webp)
-
-![이벤트 파이프라인 — Outbox → EventBridge → SQS → Lambda](/projects/dangdang/25.webp)
-
-![재해복구 시나리오](/projects/dangdang/31.webp)
-
-![오사카 리전 재구축 실측 — 21분](/projects/dangdang/34.webp)
-
-![상품 매칭 정확도 78.5% → 96.2%](/projects/dangdang/14.webp)
 
 ## 배운 점
 
