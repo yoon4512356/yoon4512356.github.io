@@ -8,6 +8,7 @@ import Link from "next/link";
 import ProjectsSection from "@/components/section/projects-section";
 import { ArrowUpRight, Award, Trophy, GraduationCap, BookOpen } from "lucide-react";
 import { SectionPill } from "@/components/section-pill";
+import { SkillChipIcon } from "@/components/skill-chip-icon";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -38,18 +39,6 @@ export default function Page() {
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />
-              <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                <div className="flex flex-nowrap gap-1 sm:gap-2 pt-1 overflow-x-auto [scrollbar-width:none]">
-                  {DATA.heroSkills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="shrink-0 h-7 px-2 text-[11px] sm:h-9 sm:px-4 sm:text-sm inline-flex items-center rounded-full border border-blue-200 bg-background text-foreground dark:border-blue-900"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
@@ -58,6 +47,19 @@ export default function Page() {
               </Avatar>
             </BlurFade>
           </div>
+          <BlurFade delay={BLUR_FADE_DELAY * 2} className="-mt-3">
+            <div className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2">
+              {DATA.heroSkills.map((skill) => (
+                <span
+                  key={skill}
+                  className="shrink-0 h-8 px-3 gap-1.5 text-xs sm:h-9 sm:px-3.5 sm:text-sm inline-flex items-center rounded-full border border-foreground bg-background text-foreground font-medium"
+                >
+                  <SkillChipIcon name={skill} />
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </BlurFade>
         </div>
       </section>
 
