@@ -14,7 +14,7 @@ image: /projects/book-swarm/03.webp
 
 ## 개요
 
-기존 VMware 기반 서버에서 Master 1대, Worker 3대, Registry(Harbor) 구조의 Docker Swarm 클러스터 환경으로 서비스 전환을 완료했습니다.
+기존 VMware 기반 서버에서 Docker Swarm 클러스터 환경으로 서비스를 전환했습니다.
 
 ## 아키텍처
 
@@ -22,8 +22,10 @@ image: /projects/book-swarm/03.webp
 
 ## 주요 수행 내용
 
-- **Docker Swarm 클러스터 구축 및 프라이빗 레지스트리 운용**<br />
-  <span className="text-muted-foreground">Master 1노드, Worker 2노드로 구성된 Swarm 오케스트레이션 환경을 구축하고, Harbor 프라이빗 레지스트리를 연동하여 안전한 컨테이너 이미지 버전 관리 수행</span>
+- **Docker Swarm 클러스터 구축**<br />
+  <span className="text-muted-foreground">Master 1노드, Worker 3노드로 구성된 Swarm 오케스트레이션 환경을 구축했습니다</span>
+- **프라이빗 레지스트리 운용**<br />
+  <span className="text-muted-foreground">Harbor 프라이빗 레지스트리를 연동하여 안전한 컨테이너 이미지 버전 관리를 수행했습니다</span>
 - **metric · log · trace 수집**<br />
   <span className="text-muted-foreground">cAdvisor와 Grafana Alloy로 컨테이너별 신호를 모아 Prometheus · Loki · Tempo에 저장했습니다.</span>
 - **Grafana 대시보드**<br />
