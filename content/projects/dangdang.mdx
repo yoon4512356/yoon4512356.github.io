@@ -92,7 +92,7 @@ image: /projects/dangdang/24.webp
 
 ## 트러블슈팅
 
-- **파이프라인 정지**<br />
+- **배포 파이프라인 정지**<br />
   <span className="text-muted-foreground">OWASP ZAP 스캔이 10분 넘게 멈춰 다른 서비스 배포까지 막혔습니다. 점검에서 빼는 대신 Jenkins 콘솔 로그와 ZAP 출력으로 멈춘 요청을 추적해, 로그인 정보를 저장하는 Redis가 올라간 워커 노드가 NotReady 상태였던 것을 찾아 팀원에게 공유했습니다. 파이프라인에는 360초 timeout과 원인 로그를 넣고 종료 코드에 따라 실패로 처리되게 했습니다.</span>
 - **부하 테스트 응답 지연**<br />
-  <span className="text-muted-foreground">응답 p95가 4.2초로 나와 RDS Performance Insights로 확인하니, 매 요청 전체 행을 세는 두 쿼리가 DB 부하의 96.4%였습니다. 쿼리를 고쳐 p95를 0.14초로 줄였고, 이어서 HPA 상한에 막힌 recipe의 CPU 요청값과 파드 생성을 막던 네임스페이스 ResourceQuota를 교정해 최고 처리량을 1,004에서 1,984 RPS로 약 2배 올렸습니다.</span>
+  <span className="text-muted-foreground">응답 p95가 4.2초로 나와 RDS Performance Insights로 확인하니, 매 요청 전체 행을 세는 두 쿼리가 DB 부하의 96.4%였습니다. 쿼리를 고쳐 p95를 0.14초로 줄였고, 이어서 HPA 상한에 막힌 recipe 파드의 CPU 요청값과 파드 생성을 막던 네임스페이스 ResourceQuota를 교정해 최고 처리량을 1,004에서 1,984 RPS로 약 2배 올렸습니다.</span>
