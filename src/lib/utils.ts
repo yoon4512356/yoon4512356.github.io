@@ -16,9 +16,8 @@ export function formatDate(date: string | Date) {
   });
 }
 
-// "부팀장 / 데이터 ..." + "4명" → "부팀장(팀 4명) / 데이터 ..."
-// "NetworkPolicy ..." + "3명" → "팀 3명 / NetworkPolicy ..."
+// 두 줄로 표시: "부팀장(팀 4명)\n데이터 ..." / "팀 3명\nNetworkPolicy ..."
 export function formatRole(role: string, team: string) {
   const m = role.match(/^(팀장|부팀장)\s*\/\s*(.+)$/);
-  return m ? `${m[1]}(팀 ${team}) / ${m[2]}` : `팀 ${team} / ${role}`;
+  return m ? `${m[1]}(팀 ${team})\n${m[2]}` : `팀 ${team}\n${role}`;
 }

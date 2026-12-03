@@ -55,7 +55,7 @@ export default async function ProjectPage({
         </span>
         <h1 className="text-3xl font-semibold tracking-tighter">{project.title}</h1>
         <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-          <span className="flex items-start gap-1.5"><UserRound className="size-4 mt-0.5 shrink-0" />{formatRole(project.role, project.team)}</span>
+          <span className="flex items-start gap-1.5"><UserRound className="size-4 mt-0.5 shrink-0" /><span className="whitespace-pre-line">{formatRole(project.role, project.team)}</span></span>
           <span className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0" />{project.period}</span>
         </div>
         <div className="flex flex-wrap gap-1">
