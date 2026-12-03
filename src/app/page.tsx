@@ -52,7 +52,7 @@ export default function Page() {
               {DATA.heroSkills.map((skill) => (
                 <span
                   key={skill}
-                  className="shrink-0 h-8 px-3 gap-1.5 text-xs sm:text-[13px] inline-flex items-center rounded-full border border-foreground bg-background text-foreground font-medium"
+                  className="shrink-0 h-7 px-2.5 gap-1.5 text-xs sm:text-[13px] inline-flex items-center rounded-lg border border-border bg-background text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                 >
                   <SkillChipIcon name={skill} />
                   {skill}

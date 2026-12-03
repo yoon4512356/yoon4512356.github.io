@@ -38,18 +38,32 @@ export default function Sidebar() {
       active === id ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
     );
 
+  const goTop = (e: React.MouseEvent) => {
+    if (onHome) {
+      e.preventDefault();
+      window.history.replaceState(null, "", "/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       {/* PC: 왼쪽 고정 사이드바 */}
       <nav className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-1 w-28">
+        <Link
+          href="/"
+          onClick={goTop}
+          aria-label="맨 위로"
+          className="flex items-center gap-2 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <span className="w-4 h-px" />
+          <House className="size-4" />
+        </Link>
         {ITEMS.map((item) => (
           <Link
             key={item.id}
             href={`/#${item.id}`}
-            className={cn(
-              "flex items-center gap-2 py-2 text-sm",
-              linkCls(item.id)
-            )}
+            className={cn("flex items-center gap-2 py-2 text-sm", linkCls(item.id))}
           >
             <span
               className={cn(
@@ -57,17 +71,18 @@ export default function Sidebar() {
                 active === item.id ? "w-8 bg-foreground" : "w-4 bg-muted-foreground/50"
               )}
             />
-            {item.id === "about" && <House className="size-4" />}
             {item.label}
           </Link>
         ))}
       </nav>
 
       {/* 태블릿 · 모바일: 상단 메뉴 */}
-      <nav className="xl:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex gap-5 text-sm">
+      <nav className="xl:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex items-center gap-5 text-sm">
+        <Link href="/" onClick={goTop} aria-label="맨 위로" className="text-muted-foreground hover:text-foreground transition-colors">
+          <House className="size-4" />
+        </Link>
         {ITEMS.map((item) => (
-          <Link key={item.id} href={`/#${item.id}`} className={cn("inline-flex items-center gap-1.5", linkCls(item.id))}>
-            {item.id === "about" && <House className="size-4" />}
+          <Link key={item.id} href={`/#${item.id}`} className={linkCls(item.id)}>
             {item.label}
           </Link>
         ))}
