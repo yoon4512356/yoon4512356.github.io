@@ -64,120 +64,95 @@ export default function Page() {
         <SectionPill label="About Me" />
       </BlurFade>
 
-      {/* Education & Training */}
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <SectionTitle delay={BLUR_FADE_DELAY * 5}>Education & Training</SectionTitle>
-          <div className="flex flex-col gap-8">
-            {DATA.education.map((education, index) => (
-              <BlurFade key={education.school} delay={BLUR_FADE_DELAY * 6 + index * 0.05}>
-                <div className="flex items-center gap-x-3 justify-between">
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
-                      {education.type === "university" ? (
-                        <GraduationCap className="size-4 md:size-5 text-muted-foreground" />
-                      ) : (
-                        <BookOpen className="size-4 md:size-5 text-muted-foreground" />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none">{education.school}</div>
-                      <div className="text-sm text-muted-foreground">{education.degree}</div>
-                    </div>
-                  </div>
-                  <div className="text-xs tabular-nums text-muted-foreground text-right flex-none">
-                    {education.start} - {education.end}
-                  </div>
-                </div>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section id="certifications">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <SectionTitle delay={BLUR_FADE_DELAY * 7}>Certifications & Awards</SectionTitle>
-          <div className="flex flex-col gap-6">
-            {DATA.certifications.map((cert, index) => {
-              const inner = (
-                <div className="flex items-center gap-x-3 justify-between group">
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
-                      <Award className="size-4 md:size-5 text-muted-foreground" />
-                    </div>
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        {cert.name}
-                        {cert.href && (
-                          <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14 relative left-1/2 -translate-x-1/2 w-[min(1040px,calc(100vw-3rem))]">
+        {/* Education & Training */}
+        <section id="education">
+          <div className="flex min-h-0 flex-col gap-y-6">
+            <SectionTitle delay={BLUR_FADE_DELAY * 5}>Education & Training</SectionTitle>
+            <div className="flex flex-col gap-6">
+              {DATA.education.map((education, index) => (
+                <BlurFade key={education.school} delay={BLUR_FADE_DELAY * 6 + index * 0.05}>
+                  <div className="flex items-center gap-x-3 justify-between">
+                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                      <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
+                        {education.type === "university" ? (
+                          <GraduationCap className="size-4 md:size-5 text-muted-foreground" />
+                        ) : (
+                          <BookOpen className="size-4 md:size-5 text-muted-foreground" />
                         )}
                       </div>
-                      <div className="text-sm text-muted-foreground">{cert.issuer}</div>
+                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                        <div className="font-semibold leading-none">{education.school}</div>
+                        <div className="text-sm text-muted-foreground">{education.degree}</div>
+                      </div>
+                    </div>
+                    <div className="text-xs tabular-nums text-muted-foreground text-right flex-none">
+                      {education.start} - {education.end}
                     </div>
                   </div>
-                  <div className="text-xs tabular-nums text-muted-foreground flex-none">{cert.date}</div>
-                </div>
-              );
-              return (
-                <BlurFade key={cert.name} delay={BLUR_FADE_DELAY * 8 + index * 0.05}>
-                  {cert.href ? (
-                    <Link href={cert.href} target="_blank" rel="noopener noreferrer">
-                      {inner}
-                    </Link>
-                  ) : (
-                    inner
-                  )}
                 </BlurFade>
-              );
-            })}
-            {DATA.awards.map((award, index) => (
-              <BlurFade key={award.name} delay={BLUR_FADE_DELAY * 8.5 + index * 0.05}>
-                <div className="flex items-center gap-x-3 justify-between">
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
-                      <Trophy className="size-4 md:size-5 text-muted-foreground" />
-                    </div>
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none">{award.name}</div>
-                      <div className="text-sm text-muted-foreground">{award.issuer}</div>
-                    </div>
-                  </div>
-                  <div className="text-xs tabular-nums text-muted-foreground flex-none">{award.date}</div>
-                </div>
-              </BlurFade>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Skills */}
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-5">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <SectionPill label="Skill Set" />
-          </BlurFade>
-          {DATA.skillGroups.map((group, gi) => (
-            <BlurFade key={group.category} delay={BLUR_FADE_DELAY * 10 + gi * 0.05}>
-              <div className="flex flex-col gap-2">
-                <span className="text-xs font-mono text-muted-foreground">{`// ${group.category}`}</span>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <Badge
-                      key={item}
-                      variant="outline"
-                      className="h-7 px-3 text-sm font-medium rounded-lg ring-2 ring-border/20"
-                    >
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </BlurFade>
-          ))}
-        </div>
-      </section>
+        {/* Certifications */}
+        <section id="certifications">
+          <div className="flex min-h-0 flex-col gap-y-6">
+            <SectionTitle delay={BLUR_FADE_DELAY * 7}>Certifications & Awards</SectionTitle>
+            <div className="flex flex-col gap-6">
+              {DATA.certifications.map((cert, index) => {
+                const inner = (
+                  <div className="flex items-center gap-x-3 justify-between group">
+                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                      <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
+                        <Award className="size-4 md:size-5 text-muted-foreground" />
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                        <div className="font-semibold leading-none flex items-center gap-2">
+                          {cert.name}
+                          {cert.href && (
+                            <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
+                          )}
+                        </div>
+                        <div className="text-sm text-muted-foreground">{cert.issuer}</div>
+                      </div>
+                    </div>
+                    <div className="text-xs tabular-nums text-muted-foreground flex-none">{cert.date}</div>
+                  </div>
+                );
+                return (
+                  <BlurFade key={cert.name} delay={BLUR_FADE_DELAY * 8 + index * 0.05}>
+                    {cert.href ? (
+                      <Link href={cert.href} target="_blank" rel="noopener noreferrer">
+                        {inner}
+                      </Link>
+                    ) : (
+                      inner
+                    )}
+                  </BlurFade>
+                );
+              })}
+              {DATA.awards.map((award, index) => (
+                <BlurFade key={award.name} delay={BLUR_FADE_DELAY * 8.5 + index * 0.05}>
+                  <div className="flex items-center gap-x-3 justify-between">
+                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                      <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
+                        <Trophy className="size-4 md:size-5 text-muted-foreground" />
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                        <div className="font-semibold leading-none">{award.name}</div>
+                        <div className="text-sm text-muted-foreground">{award.issuer}</div>
+                      </div>
+                    </div>
+                    <div className="text-xs tabular-nums text-muted-foreground flex-none">{award.date}</div>
+                  </div>
+                </BlurFade>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section id="projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
