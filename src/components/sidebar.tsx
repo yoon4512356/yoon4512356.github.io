@@ -14,7 +14,7 @@ const ITEMS = [
 export default function Sidebar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [active, setActive] = useState<string>(onHome ? "about" : "projects");
+  const [active, setActive] = useState<string>(onHome ? "home" : "projects");
 
   useEffect(() => {
     if (!onHome) {
@@ -25,7 +25,9 @@ export default function Sidebar() {
       const el = document.getElementById("projects");
       if (!el) return;
       const top = el.getBoundingClientRect().top;
-      setActive(top < window.innerHeight * 0.4 ? "projects" : "about");
+      if (top < window.innerHeight * 0.4) setActive("projects");
+      else if (window.scrollY > 60) setActive("about");
+      else setActive("home");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -64,10 +66,15 @@ export default function Sidebar() {
           href="/"
           onClick={goTop}
           aria-label="맨 위로"
-          className="flex items-center gap-2 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className={cn("flex items-center gap-2 py-2 text-sm", linkCls("home"))}
         >
-          <span className="w-4 h-px" />
-          <House className="size-4" />
+          <span
+            className={cn(
+              "h-px transition-all",
+              active === "home" ? "w-8 bg-foreground" : "w-4 bg-muted-foreground/50"
+            )}
+          />
+          <House className="size-4" strokeWidth={active === "home" ? 2.6 : 2} />
         </Link>
         {ITEMS.map((item) => (
           <Link
@@ -89,8 +96,8 @@ export default function Sidebar() {
 
       {/* 태블릿 · 모바일: 상단 메뉴 */}
       <nav className="xl:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex items-center gap-5 text-sm">
-        <Link href="/" onClick={goTop} aria-label="맨 위로" className="text-muted-foreground hover:text-foreground transition-colors">
-          <House className="size-4" />
+        <Link href="/" onClick={goTop} aria-label="맨 위로" className={linkCls("home")}>
+          <House className="size-4" strokeWidth={active === "home" ? 2.6 : 2} />
         </Link>
         {ITEMS.map((item) => (
           <Link key={item.id} href={`/#${item.id}`} onClick={goTo(item.id)} className={linkCls(item.id)}>
