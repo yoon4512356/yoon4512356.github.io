@@ -34,11 +34,6 @@ export default function Page() {
                 text={`안녕하세요, ${DATA.name}입니다`}
               />
               <BlurFadeText
-                className="text-sm font-mono text-muted-foreground"
-                delay={BLUR_FADE_DELAY}
-                text={`// ${DATA.role}`}
-              />
-              <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg"
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
@@ -50,15 +45,6 @@ export default function Page() {
                     className="h-9 px-4 inline-flex items-center rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
                   >
                     Projects
-                  </Link>
-                  <Link
-                    href={DATA.contact.social.GitHub.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-9 px-4 inline-flex items-center gap-1.5 rounded-lg border border-border text-sm font-medium hover:bg-muted transition-colors"
-                  >
-                    <DATA.contact.social.GitHub.icon className="size-4" />
-                    GitHub
                   </Link>
                 </div>
               </BlurFade>
