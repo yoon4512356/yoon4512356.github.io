@@ -53,7 +53,7 @@ image: /projects/dangdang/24.webp
 - **보안 관문 CI/CD**<br />
   <span className="text-muted-foreground">Jenkins에 SonarQube(SAST) · Trivy(이미지 스캔) · OWASP ZAP(DAST) 세 관문을 두고, 바뀐 서비스만 빌드하도록 했습니다.</span>
 - **GitOps 배포**<br />
-  <span className="text-muted-foreground">CI는 manifest 저장소에 커밋 SHA 이미지 태그만 커밋하고, 클러스터 반영은 ArgoCD만 하도록 해 CI의 클러스터 쓰기 권한을 0으로 만들었습니다.</span>
+  <span className="text-muted-foreground">Jenkins는 빌드한 이미지의 태그(커밋 SHA)만 manifest 저장소에 반영하고, 실제 배포는 ArgoCD가 저장소 변경을 감지해 수행하도록 해 CI에 클러스터 쓰기 권한을 주지 않았습니다.</span>
 - **OWASP ZAP 인증 스캔**<br />
   <span className="text-muted-foreground">OpenAPI 기반 인증 active scan으로 로그인 뒤 경로까지 점검해 8개 서비스에서 High · Medium 0건을 확인했습니다.</span>
 - **서비스별 배포 전략**<br />
