@@ -18,6 +18,7 @@ export default function ProjectsSection() {
               title={p.title}
               category={p.category}
               summary={p.summary}
+              highlight={p.highlight}
               period={p.period}
               team={p.team}
               role={p.role}

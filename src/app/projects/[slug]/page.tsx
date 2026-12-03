@@ -49,8 +49,8 @@ export default async function ProjectPage({
       </Link>
 
       <div className="flex flex-col gap-3 mb-8">
-        <span className="text-xs font-bold uppercase tracking-wide text-blue-600 dark:text-blue-400">
-          {project.category} (팀 {project.team})
+        <span className="text-xs font-medium text-muted-foreground">
+          {project.category} · 팀 {project.team}
         </span>
         <h1 className="text-3xl font-semibold tracking-tighter">{project.title}</h1>
         <div className="flex flex-col gap-1 text-sm text-muted-foreground">
