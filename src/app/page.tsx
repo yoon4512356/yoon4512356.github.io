@@ -8,6 +8,7 @@ import Link from "next/link";
 import ContactSection from "@/components/section/contact-section";
 import ProjectsSection from "@/components/section/projects-section";
 import { ArrowUpRight, Award, Trophy } from "lucide-react";
+import { SectionPill } from "@/components/section-pill";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -58,6 +59,11 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      {/* About Me */}
+      <BlurFade delay={BLUR_FADE_DELAY * 4}>
+        <SectionPill label="About Me" />
+      </BlurFade>
 
       {/* Education & Training */}
       <section id="education">
@@ -160,7 +166,9 @@ export default function Page() {
       {/* Skills */}
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-5">
-          <SectionTitle delay={BLUR_FADE_DELAY * 9}>Skill Set</SectionTitle>
+          <BlurFade delay={BLUR_FADE_DELAY * 9}>
+            <SectionPill label="Skill Set" />
+          </BlurFade>
           {DATA.skillGroups.map((group, gi) => (
             <BlurFade key={group.category} delay={BLUR_FADE_DELAY * 10 + gi * 0.05}>
               <div className="flex flex-col gap-2">
