@@ -20,6 +20,8 @@ Proxmox 물리 서버 2대 위에 VM으로 외부 etcd 3대 + 컨트롤 플레�
 
 ## 주요 수행 내용
 
+- **etcd 쿼럼 설계**<br />
+  <span className="text-muted-foreground">Raft 합의 구조상 과반(3대 중 2대)이 살아 있어야 쓰기가 가능해, 1대 장애를 견디는 최소 구성인 홀수 3대로 두고 컨트롤 플레인과 분리했습니다.</span>
 - **NetworkPolicy 설계**<br />
   <span className="text-muted-foreground">frontend · backend · db를 네임스페이스로 나누고 default-deny 기반으로 필요한 경로만 열어 외부 → DB 직접 접근을 차단했습니다.</span>
 - **Sealed Secrets**<br />
