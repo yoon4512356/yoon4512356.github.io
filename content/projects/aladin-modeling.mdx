@@ -14,7 +14,7 @@ image: /projects/aladin-modeling/05.webp
 
 ## 개요
 
-알라딘 Open API로 수집한 도서 데이터를 도서 정보 사이트에 맞게 모델링한 프로젝트입니다. 데이터 성격에 따라 RDB와 NoSQL로 저장소를 나눴습니다.
+알라딘 Open API로 수집한 도서 데이터를 모델링한 프로젝트입니다. 데이터 성격에 따라 RDB와 NoSQL로 저장소를 나눴습니다.
 
 ## 데이터베이스 모델링
 
@@ -28,10 +28,10 @@ image: /projects/aladin-modeling/05.webp
   <span className="text-muted-foreground">알라딘 API로 도서 데이터를 수집하고 원본 구조(문자열로 들어오는 출판사 · 저자 · 카테고리)를 먼저 파악했습니다.</span>
 - **판매지수 NoSQL 적재**<br />
   <span className="text-muted-foreground">매일 변하는 판매지수를 하루 한 번 수집해 MongoDB에 날짜별 배열로 쌓았습니다.</span>
-- **모델링**<br />
+- **정규화 설계**<br />
   <span className="text-muted-foreground">도서 · 출판사 · 저자 · 시리즈 · 카테고리를 개체로 분리하고, 도서는 ID로만 참조하게 했습니다.</span>
-- **카테고리 · 저자 관계**<br />
-  <span className="text-muted-foreground">카테고리는 대 · 중 · 소 3단 테이블로, 도서-저자는 (도서, 저자, 역할) 복합키 중간 테이블로 구성했습니다.</span>
+- **N:M 관계 해소**<br />
+  <span className="text-muted-foreground">도서-저자는 (도서, 저자, 역할) 복합키 중간 테이블로 구성했습니다.</span>
 - **무결성 제약**<br />
   <span className="text-muted-foreground">ISBN · 상품 ID에 UNIQUE를 걸어 같은 책이 중복 적재되지 않게 했습니다.</span>
 - **시나리오 쿼리**<br />
