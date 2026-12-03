@@ -14,18 +14,16 @@ image: /projects/book-swarm/03.webp
 
 ## 개요
 
-도서 정보 제공 서비스를 Docker Swarm 멀티 노드에 배포하고, 컨테이너가 늘어나도 어디가 느린지 바로 찾을 수 있는 관측 환경을 만든 프로젝트입니다.
+도서 정보 제공 서비스를 Docker Compose 구성에서 Manager 1대, Worker 3대(애플리케이션 · 모니터링 · DB), Registry(Harbor) 1대 구조의 Docker Swarm 클러스터로 전환했습니다. 네트워크는 app-net · data-net · monitor-net 오버레이로 나눴습니다.
 
 ## 아키텍처
 
 ![Docker Swarm 배치](/projects/book-swarm/03.webp)
 
-HAProxy를 앞단에 두고 Swarm 노드에 서비스와 모니터링 스택을 나눠 배치했습니다.
-
 ## 주요 수행 내용
 
-- **흐름 먼저 정리**<br />
-  <span className="text-muted-foreground">애플리케이션 흐름도 → Compose 구성 → Swarm 배치를 차례로 그려 수집기 위치를 정했습니다.</span>
+- **설계도 구성**<br />
+  <span className="text-muted-foreground">애플리케이션 흐름도 → Compose 구성 → Swarm 배치를 차례로 그렸습니다.</span>
 - **metric · log · trace 수집**<br />
   <span className="text-muted-foreground">cAdvisor와 Grafana Alloy로 컨테이너별 신호를 모아 Prometheus · Loki · Tempo에 저장했습니다.</span>
 - **Grafana 대시보드**<br />
@@ -40,7 +38,3 @@ HAProxy를 앞단에 두고 Swarm 노드에 서비스와 모니터링 스택을 
 ![애플리케이션 흐름도](/projects/book-swarm/01.webp)
 
 ![Grafana 컨테이너 메트릭 대시보드](/projects/book-swarm/06.webp)
-
-## 배운 점
-
-- 수집기를 붙이기 전에 **서비스 흐름을 먼저 그리는 것**이 모니터링 설계의 출발점이었습니다. 이 경험을 최종 프로젝트의 관측 구성으로 이어갔습니다.
