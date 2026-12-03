@@ -24,11 +24,16 @@ Nginx 뒤에 React와 FastAPI를 두고, 정형 데이터는 MariaDB에, 크롤�
 
 ## 주요 수행 내용
 
-- **실거래가 수집** — 국토교통부 실거래가 API로 서울 아파트 거래 약 191만 건을 수집했습니다.
-- **전처리 · 적재** — MariaDB 테이블 구조에 맞게 데이터를 정제해 적재했습니다.
-- **일 단위 파이프라인** — 하루 한 번 새 실거래가를 자동 수집 · 저장하도록 구성했습니다.
-- **매매가 예측** — ARIMA로 3개월 후 매매가를 예측하고, 과거 흐름과 함께 보여주도록 했습니다.
-- **데이터 분석** — 구별 평균 매매가와 지하철 · 버스 · 학교 등 생활 인프라와의 상관관계를 분석했습니다.
+- **실거래가 수집**<br />
+  <span className="text-muted-foreground">국토교통부 실거래가 API로 서울 아파트 거래 약 191만 건을 수집했습니다.</span>
+- **전처리 · 적재**<br />
+  <span className="text-muted-foreground">MariaDB 테이블 구조에 맞게 데이터를 정제해 적재했습니다.</span>
+- **일 단위 파이프라인**<br />
+  <span className="text-muted-foreground">하루 한 번 새 실거래가를 자동 수집 · 저장하도록 구성했습니다.</span>
+- **매매가 예측**<br />
+  <span className="text-muted-foreground">ARIMA로 3개월 후 매매가를 예측하고, 과거 흐름과 함께 보여주도록 했습니다.</span>
+- **데이터 분석**<br />
+  <span className="text-muted-foreground">구별 평균 매매가와 지하철 · 버스 · 학교 등 생활 인프라와의 상관관계를 분석했습니다.</span>
 
 ## 설계 자료
 

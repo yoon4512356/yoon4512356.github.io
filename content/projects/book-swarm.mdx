@@ -24,11 +24,16 @@ HAProxy를 앞단에 두고 Swarm 노드에 서비스와 모니터링 스택을 
 
 ## 주요 수행 내용
 
-- **흐름 먼저 정리** — 애플리케이션 흐름도 → Compose 구성 → Swarm 배치를 차례로 그려 수집기 위치를 정했습니다.
-- **metric · log · trace 수집** — cAdvisor와 Grafana Alloy로 컨테이너별 신호를 모아 Prometheus · Loki · Tempo에 저장했습니다.
-- **Grafana 대시보드** — 세 신호를 한 대시보드로 모아 느린 구간을 바로 찾을 수 있게 했습니다.
-- **Slack 알람** — 이상 감지 알람을 연결해 화면을 보고 있지 않아도 문제를 알 수 있게 했습니다.
-- **HTTPS 적용** — OpenSSL로 인증서를 만들어 HAProxy에 적용하고 전체 서비스를 HTTPS로 묶었습니다.
+- **흐름 먼저 정리**<br />
+  <span className="text-muted-foreground">애플리케이션 흐름도 → Compose 구성 → Swarm 배치를 차례로 그려 수집기 위치를 정했습니다.</span>
+- **metric · log · trace 수집**<br />
+  <span className="text-muted-foreground">cAdvisor와 Grafana Alloy로 컨테이너별 신호를 모아 Prometheus · Loki · Tempo에 저장했습니다.</span>
+- **Grafana 대시보드**<br />
+  <span className="text-muted-foreground">세 신호를 한 대시보드로 모아 느린 구간을 바로 찾을 수 있게 했습니다.</span>
+- **Slack 알람**<br />
+  <span className="text-muted-foreground">이상 감지 알람을 연결해 화면을 보고 있지 않아도 문제를 알 수 있게 했습니다.</span>
+- **HTTPS 적용**<br />
+  <span className="text-muted-foreground">OpenSSL로 인증서를 만들어 HAProxy에 적용하고 전체 서비스를 HTTPS로 묶었습니다.</span>
 
 ## 설계 자료
 
