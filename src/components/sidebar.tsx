@@ -46,6 +46,16 @@ export default function Sidebar() {
     }
   };
 
+  // 같은 페이지 안에서는 해시 이동을 직접 처리 (같은 링크를 다시 눌러도 항상 해당 섹션으로 이동)
+  const goTo = (id: string) => (e: React.MouseEvent) => {
+    if (!onHome) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    window.history.replaceState(null, "", `/#${id}`);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
       {/* PC: 왼쪽 고정 사이드바 */}
@@ -63,6 +73,7 @@ export default function Sidebar() {
           <Link
             key={item.id}
             href={`/#${item.id}`}
+            onClick={goTo(item.id)}
             className={cn("flex items-center gap-2 py-2 text-sm", linkCls(item.id))}
           >
             <span
@@ -82,7 +93,7 @@ export default function Sidebar() {
           <House className="size-4" />
         </Link>
         {ITEMS.map((item) => (
-          <Link key={item.id} href={`/#${item.id}`} className={linkCls(item.id)}>
+          <Link key={item.id} href={`/#${item.id}`} onClick={goTo(item.id)} className={linkCls(item.id)}>
             {item.label}
           </Link>
         ))}

@@ -47,8 +47,8 @@ export default function Page() {
               </BlurFade>
             </div>
           </div>
-          <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2">
-            <div className="flex flex-wrap sm:flex-nowrap gap-1.5">
+          <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2 md:pl-36">
+            <div className="flex flex-wrap lg:flex-nowrap gap-1.5">
               {DATA.heroSkills.map((skill) => (
                 <span
                   key={skill}
