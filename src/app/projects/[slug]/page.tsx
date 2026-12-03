@@ -63,7 +63,7 @@ export default async function ProjectPage({
             <Badge key={t} variant="outline" className="text-[11px] h-6 px-2">{t}</Badge>
           ))}
         </div>
-        {(project.github || project.demo || project.notion) && (
+        {(project.github || project.demo) && (
           <div className="flex gap-2 pt-1">
             {project.github && (
               <Link href={project.github} target="_blank" rel="noopener noreferrer">
@@ -76,13 +76,6 @@ export default async function ProjectPage({
               <Link href={project.demo} target="_blank" rel="noopener noreferrer">
                 <Badge className="flex items-center gap-1.5 text-xs bg-black text-white">
                   <Icons.globe className="size-3" /> Live
-                </Badge>
-              </Link>
-            )}
-            {project.notion && (
-              <Link href={project.notion} target="_blank" rel="noopener noreferrer">
-                <Badge className="flex items-center gap-1.5 text-xs bg-black text-white">
-                  <Icons.notion className="size-3" /> Notion 상세
                 </Badge>
               </Link>
             )}

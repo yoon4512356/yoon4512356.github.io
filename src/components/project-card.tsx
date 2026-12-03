@@ -62,9 +62,9 @@ export function ProjectCard({ slug, title, category, summary, period, team, role
           </div>
           <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden />
         </div>
-        <p className="text-xs flex-1 leading-relaxed text-muted-foreground text-pretty">{summary}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground text-pretty">{summary}</p>
         {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto">
+          <div className="flex flex-wrap gap-1">
             {tags.map((tag) => (
               <Badge key={tag} className="text-[11px] font-medium border border-border h-6 w-fit px-2" variant="outline">
                 {tag}
@@ -72,7 +72,7 @@ export function ProjectCard({ slug, title, category, summary, period, team, role
             ))}
           </div>
         )}
-        <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+        <span className="mt-auto pt-1 text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
           자세히 보기 →
         </span>
       </div>
