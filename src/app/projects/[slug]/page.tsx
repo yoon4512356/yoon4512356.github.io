@@ -77,7 +77,7 @@ export default async function ProjectPage({
       </div>
 
 
-      <article className="prose max-w-full text-pretty dark:prose-invert prose-headings:tracking-tight prose-h2:text-xl prose-h3:text-base">
+      <article className="prose prose-lg max-w-full text-pretty dark:prose-invert prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-lg">
         <MDXContent code={project.mdx} components={mdxComponents} />
       </article>
 

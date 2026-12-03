@@ -25,7 +25,7 @@ export default function Page() {
     <main className="min-h-dvh flex flex-col gap-14 relative">
       {/* Hero */}
       <section id="hero">
-        <div className="relative left-1/2 -translate-x-1/2 w-[min(1040px,calc(100vw-3rem))] flex md:justify-center">
+        <div className="w-full flex md:justify-center">
           <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8 md:w-fit">
             <BlurFade delay={BLUR_FADE_DELAY} className="shrink-0">
               <Avatar className="size-24 md:size-28 border rounded-full shadow-lg ring-4 ring-muted">
@@ -70,7 +70,7 @@ export default function Page() {
         </BlurFade>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14 relative left-1/2 -translate-x-1/2 w-[min(1040px,calc(100vw-3rem))]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-14 w-full">
         {/* Education & Training */}
         <section id="education">
           <div className="flex min-h-0 flex-col gap-y-6">

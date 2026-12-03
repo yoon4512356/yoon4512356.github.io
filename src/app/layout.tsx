@@ -82,7 +82,7 @@ export default function RootLayout({
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-2xl mx-auto pt-0 pb-24 sm:pt-24 xl:pt-24 px-6">
+            <div className="relative z-10 max-w-[1218px] mx-auto pt-0 pb-24 sm:pt-24 min-[1440px]:pt-24 px-6">
               <Sidebar />
               {children}
             </div>

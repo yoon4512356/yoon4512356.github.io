@@ -61,7 +61,7 @@ export default function Sidebar() {
   return (
     <>
       {/* PC: 왼쪽 고정 사이드바 */}
-      <nav className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-1 w-28">
+      <nav className="hidden min-[1440px]:flex fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-1 w-28">
         <Link
           href="/"
           onClick={goTop}
@@ -95,7 +95,7 @@ export default function Sidebar() {
       </nav>
 
       {/* 태블릿 · 모바일: 상단 메뉴 */}
-      <nav className="xl:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex items-center gap-5 text-sm">
+      <nav className="min-[1440px]:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex items-center gap-5 text-sm">
         <Link href="/" onClick={goTop} aria-label="맨 위로" className={linkCls("home")}>
           <House className="size-4" strokeWidth={active === "home" ? 2.6 : 2} />
         </Link>
