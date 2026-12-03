@@ -33,7 +33,7 @@ export default function Page() {
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
             </BlurFade>
-            <div className="gap-3 flex flex-col min-w-0">
+            <div className="gap-4 flex flex-col min-w-0">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
                 className="text-2xl font-semibold tracking-tighter sm:text-3xl lg:text-4xl"
@@ -45,21 +45,21 @@ export default function Page() {
                   {DATA.description}
                 </p>
               </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 2}>
+                <div className="flex flex-wrap lg:flex-nowrap gap-1.5">
+                  {DATA.heroSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="shrink-0 h-7 px-2.5 gap-1.5 text-xs sm:text-[13px] inline-flex items-center rounded-lg border border-border bg-background text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                    >
+                      <SkillChipIcon name={skill} />
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </BlurFade>
             </div>
           </div>
-          <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2 md:pl-36">
-            <div className="flex flex-wrap lg:flex-nowrap gap-1.5">
-              {DATA.heroSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="shrink-0 h-7 px-2.5 gap-1.5 text-xs sm:text-[13px] inline-flex items-center rounded-lg border border-border bg-background text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-                >
-                  <SkillChipIcon name={skill} />
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </BlurFade>
         </div>
       </section>
 
