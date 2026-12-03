@@ -11,6 +11,7 @@ const projects = defineCollection({
   include: "**/*.mdx",
   schema: z.object({
     title: z.string(),
+    category: z.string(),
     order: z.number(),
     period: z.string(),
     team: z.string(),

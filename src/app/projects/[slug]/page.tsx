@@ -7,7 +7,7 @@ import { mdxComponents } from "@/mdx-components";
 import { Badge } from "@/components/ui/badge";
 import { Icons } from "@/components/icons";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, UserRound } from "lucide-react";
 
 const sorted = () => [...allProjects].sort((a, b) => a.order - b.order);
 
@@ -49,11 +49,13 @@ export default async function ProjectPage({
       </Link>
 
       <div className="flex flex-col gap-3 mb-8">
+        <span className="text-xs font-bold uppercase tracking-wide text-blue-600 dark:text-blue-400">
+          {project.category} (팀 {project.team})
+        </span>
         <h1 className="text-3xl font-semibold tracking-tighter">{project.title}</h1>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-          <span>📅 {project.period}</span>
-          <span>👥 {project.team}</span>
-          <span>🧑‍💻 {project.role}</span>
+        <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+          <span className="flex items-start gap-1.5"><UserRound className="size-4 mt-0.5 shrink-0" />{project.role}</span>
+          <span className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0" />{project.period}</span>
         </div>
         <div className="flex flex-wrap gap-1">
           {project.tags.map((t) => (

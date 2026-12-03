@@ -16,11 +16,11 @@ export default function ProjectsSection() {
             <ProjectCard
               slug={p.slug}
               title={p.title}
+              category={p.category}
               summary={p.summary}
               period={p.period}
               team={p.team}
               role={p.role}
-              highlight={p.highlight}
               tags={p.tags}
               image={p.image}
             />
