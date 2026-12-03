@@ -80,11 +80,11 @@ export default function Page() {
                 <BlurFade key={education.school} delay={BLUR_FADE_DELAY * 6 + index * 0.05}>
                   <div className="flex items-center gap-x-3 justify-between">
                     <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                      <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
+                      <div className={`size-8 md:size-10 border rounded-full shadow ring-2 flex-none flex items-center justify-center ${education.type === "university" ? "bg-violet-50 ring-violet-100 border-violet-200 dark:bg-violet-950 dark:ring-violet-900" : "bg-blue-50 ring-blue-100 border-blue-200 dark:bg-blue-950 dark:ring-blue-900"}`}>
                         {education.type === "university" ? (
-                          <GraduationCap className="size-4 md:size-5 text-muted-foreground" />
+                          <GraduationCap className="size-4 md:size-5 text-violet-600 dark:text-violet-400" />
                         ) : (
-                          <BookOpen className="size-4 md:size-5 text-muted-foreground" />
+                          <BookOpen className="size-4 md:size-5 text-blue-600 dark:text-blue-400" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-0.5">
@@ -111,8 +111,8 @@ export default function Page() {
                 const inner = (
                   <div className="flex items-center gap-x-3 justify-between group">
                     <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                      <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
-                        <Award className="size-4 md:size-5 text-muted-foreground" />
+                      <div className="size-8 md:size-10 border border-emerald-200 rounded-full shadow ring-2 ring-emerald-100 bg-emerald-50 dark:bg-emerald-950 dark:ring-emerald-900 flex-none flex items-center justify-center">
+                        <Award className="size-4 md:size-5 text-emerald-600 dark:text-emerald-400" />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                         <div className="font-semibold leading-none flex items-center gap-2">
@@ -143,8 +143,8 @@ export default function Page() {
                 <BlurFade key={award.name} delay={BLUR_FADE_DELAY * 8.5 + index * 0.05}>
                   <div className="flex items-center gap-x-3 justify-between">
                     <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                      <div className="size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center">
-                        <Trophy className="size-4 md:size-5 text-muted-foreground" />
+                      <div className="size-8 md:size-10 border border-amber-200 rounded-full shadow ring-2 ring-amber-100 bg-amber-50 dark:bg-amber-950 dark:ring-amber-900 flex-none flex items-center justify-center">
+                        <Trophy className="size-4 md:size-5 text-amber-500 dark:text-amber-400" />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                         <div className="font-semibold leading-none">{award.name}</div>
