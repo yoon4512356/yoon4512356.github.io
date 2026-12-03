@@ -93,6 +93,6 @@ image: /projects/dangdang/24.webp
 ## 트러블슈팅
 
 - **부하 테스트 p95 4.2초**<br />
-  <span className="text-muted-foreground">Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀었습니다.</span>
+  <span className="text-muted-foreground">Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀어 처리량을 2배로 올렸습니다.</span>
 - **ZAP 스캔이 멈춰 파이프라인 전체가 묶임**<br />
   <span className="text-muted-foreground">경로를 점검에서 빼는 대신 원인(로그인 정보 저장 서버 장애)을 찾아 공유하고, 360초 timeout과 종료 코드 분기를 넣었습니다.</span>
