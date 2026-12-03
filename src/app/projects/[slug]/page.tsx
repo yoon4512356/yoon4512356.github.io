@@ -49,18 +49,18 @@ export default async function ProjectPage({
         <ChevronLeft className="size-4" /> 프로젝트 목록
       </Link>
 
-      <div className="flex flex-col gap-3 mb-8">
-        <span className="w-fit rounded-md bg-foreground text-background text-xs font-semibold px-2.5 py-1">
+      <div className="flex flex-col gap-4 mb-10">
+        <span className="w-fit rounded-md bg-foreground text-background text-sm font-semibold px-3 py-1">
           {project.category}
         </span>
-        <h1 className="text-3xl font-semibold tracking-tighter">{project.title}</h1>
-        <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-          <span className="flex items-start gap-1.5"><UserRound className="size-4 mt-0.5 shrink-0" /><span className="whitespace-pre-line">{formatRole(project.role, project.team)}</span></span>
-          <span className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0" />{project.period}</span>
+        <h1 className="text-4xl font-bold tracking-tighter">{project.title}</h1>
+        <div className="flex flex-col gap-1.5 text-lg text-muted-foreground">
+          <span className="flex items-start gap-2"><UserRound className="size-5 mt-1 shrink-0" /><span className="whitespace-pre-line">{formatRole(project.role, project.team)}</span></span>
+          <span className="flex items-center gap-2"><CalendarDays className="size-5 shrink-0" />{project.period}</span>
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2 pt-1">
           {project.tags.map((t) => (
-            <Badge key={t} variant="outline" className="text-[11px] h-6 px-2">{t}</Badge>
+            <Badge key={t} variant="outline" className="text-base font-medium h-9 px-3.5">{t}</Badge>
           ))}
         </div>
         {project.github && (
