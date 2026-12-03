@@ -10,13 +10,17 @@ export const mdxComponents = {
   MediaContainer,
   pre: (props: ComponentProps<"pre">) => <CodeBlock {...props} />,
   // 이미지를 누르면 원본 크기로 새 탭에서 열림
-  img: ({ src, alt, ...props }: ComponentProps<"img">) => (
-    <a href={typeof src === "string" ? src : undefined} target="_blank" rel="noopener noreferrer" className="block not-prose my-8 no-underline max-w-3xl">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt ?? ""} loading="lazy" className="w-auto max-w-full max-h-[520px] rounded-lg border bg-white cursor-zoom-in" {...props} />
-      {alt && <span className="block mt-2 text-xs text-muted-foreground">{alt}</span>}
-    </a>
-  ),
+  img: ({ src, alt, title, ...props }: ComponentProps<"img">) => {
+    // ![설명](경로 "wide") 로 쓰면 본문 폭 전체로 크게 표시
+    const wide = title === "wide";
+    return (
+      <a href={typeof src === "string" ? src : undefined} target="_blank" rel="noopener noreferrer" className={`block not-prose my-8 no-underline ${wide ? "" : "max-w-3xl"}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt ?? ""} loading="lazy" className={`${wide ? "w-full" : "w-auto max-w-full max-h-[520px]"} rounded-lg border bg-white cursor-zoom-in`} {...props} />
+        {alt && <span className="block mt-2 text-xs text-muted-foreground">{alt}</span>}
+      </a>
+    );
+  },
   hr: (props: ComponentProps<"hr">) => (
     <div className="my-10 flex w-full items-center" {...props}>
       <div

@@ -46,12 +46,12 @@ image: /projects/dangdang/24.webp
 
 ### 아키텍처
 
-![Kubernetes 설계도](/projects/dangdang/k8s-architecture.webp)
+![Kubernetes 설계도](/projects/dangdang/k8s-architecture-hd.webp "wide")
 
 ### 주요 수행 내용
 
 - **보안 관문 CI/CD**<br />
-  <span className="text-muted-foreground">Jenkins에 SonarQube(정적 코드 분석) · Trivy(이미지 스캔) · OWASP ZAP(동적 코드 분석) 세 관문을 두고, 바뀐 서비스만 빌드하도록 했습니다.</span>
+  <span className="text-muted-foreground">Jenkins에 SonarQube(SAST) · Trivy(이미지 스캔) · OWASP ZAP(DAST) 세 관문을 두고, 바뀐 서비스만 빌드하도록 했습니다.</span>
 - **GitOps 배포**<br />
   <span className="text-muted-foreground">CI는 manifest 저장소에 커밋 SHA 이미지 태그만 커밋하고, 클러스터 반영은 ArgoCD만 하도록 해 CI의 클러스터 쓰기 권한을 0으로 만들었습니다.</span>
 - **OWASP ZAP 인증 스캔**<br />
@@ -90,22 +90,9 @@ image: /projects/dangdang/24.webp
 
 ![오사카 리전 재구축 실측 — 21분](/projects/dangdang/34.webp)
 
-## 핵심 성과
-
-| 항목 | 결과 |
-|---|---|
-| 응답 속도 (p95) | 4.2초 → **0.14초** (병목 쿼리 개선) |
-| 최고 처리량 | 1,004 → **1,984 RPS** (1.98배) |
-| 상품 추천 정확도 | 78.5% → **96.2%** |
-| 리전 장애 복구 (RTO) | 계획 2시간 30분 → 실측 **21분** |
-| 사진 분석 동시 처리 | 3 → **42** (200건 20초, 오류 0) |
-
 ## 트러블슈팅
 
-- **부하 테스트 p95 4.2초** — Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀었습니다.
-- **ZAP 스캔이 멈춰 파이프라인 전체가 묶임** — 경로를 점검에서 빼는 대신 원인(로그인 정보 저장 서버 장애)을 찾아 공유하고, 360초 timeout과 종료 코드 분기를 넣었습니다.
-
-## 배운 점
-
-- 오류 없이 지나가는 실패(빈 통계, 멈춘 스캔)를 겪으며, 결과보다 **확인하는 방법이 맞는지**부터 보게 됐습니다.
-- 제 작업의 완료 기준은 설정이 아니라 **동작 확인**입니다.
+- **부하 테스트 p95 4.2초**<br />
+  <span className="text-muted-foreground">Performance Insights로 보니 20건만 보여줄 화면에서 매 요청 전체 행을 세는 쿼리(`count(*) OVER ()`)가 DB 부하의 96.4%였습니다. 쿼리를 고친 뒤 파드 상한 · 자원 요청값 순으로 다음 병목을 풀었습니다.</span>
+- **ZAP 스캔이 멈춰 파이프라인 전체가 묶임**<br />
+  <span className="text-muted-foreground">경로를 점검에서 빼는 대신 원인(로그인 정보 저장 서버 장애)을 찾아 공유하고, 360초 timeout과 종료 코드 분기를 넣었습니다.</span>
