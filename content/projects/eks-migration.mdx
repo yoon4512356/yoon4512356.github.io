@@ -1,0 +1,48 @@
+---
+title: 온프레미스 Kubernetes → AWS EKS 마이그레이션 설계
+order: 2
+period: "TODO: 2026.00 - 2026.00"
+team: "TODO: 팀 N명"
+role: "TODO: 아키텍처 설계"
+summary: Kubespray · Harbor · MetalLB · Calico로 구성된 온프레미스 클러스터를 EKS · ECR · NLB · VPC CNI · EBS/EFS CSI · RDS Multi-AZ로 옮기기 위한 구성 요소 매핑과 네트워크 설계를 진행했습니다.
+highlight: "온프레미스 구성 요소 → AWS 관리형 서비스 1:1 매핑"
+tags: [AWS, EKS, ECR, VPC, NLB, RDS, Aurora]
+---
+
+## 개요
+
+직접 운영하던 온프레미스 클러스터를 AWS 관리형 서비스로 옮길 때, 각 구성 요소를 무엇으로 대체하고 네트워크를 어떻게 나눌지 설계한 프로젝트입니다. AWS 공식 아키텍처 레퍼런스를 기준으로 검토했습니다.
+
+## 구성 요소 매핑
+
+| 온프레미스 | AWS | 비고 |
+|---|---|---|
+| Kubespray | Amazon EKS | 컨트롤 플레인 관리형 전환 |
+| Harbor | Amazon ECR | 이미지 레지스트리 |
+| MetalLB | NLB (AWS Load Balancer Controller) | LoadBalancer 타입 Service |
+| Calico | Amazon VPC CNI | Pod가 VPC IP를 직접 사용 (보조 ENI) |
+| 로컬 스토리지 | EBS / EFS CSI Driver | TODO: 워크로드별 선택 기준 |
+| DB | RDS Multi-AZ | TODO: Aurora 검토 여부 |
+
+## 아키텍처
+
+> TODO: 아키텍처 다이어그램 (VPC, 퍼블릭/프라이빗 서브넷, AZ, NAT, EKS 노드 그룹)
+
+TODO: VPC 대역과 서브넷 설계, Security Group / NACL 구분, VPC Endpoint 사용 여부
+
+## 내 역할
+
+- TODO
+
+## 설계하면서 고민한 점
+
+### 1. VPC CNI의 IP 소모
+
+- **고민:** VPC CNI는 Pod마다 VPC IP를 할당하므로 서브넷 크기가 부족해질 수 있음
+- **결정:** TODO: 서브넷 크기 / prefix delegation 등
+
+### 2. TODO
+
+## 성과 및 배운 점
+
+- TODO

@@ -1,0 +1,57 @@
+---
+title: Kubespray 기반 멀티 노드 K8s 클러스터 & Harbor 레지스트리 구축
+order: 1
+period: "TODO: 2026.00 - 2026.00"
+team: "TODO: 개인 / 팀 N명"
+role: "TODO: 클러스터 구축 · 레지스트리 연동"
+summary: Kubespray로 온프레미스 멀티 노드 Kubernetes 클러스터를 구성하고, Ubuntu 24.04 VM에 Harbor 프라이빗 레지스트리를 올려 Docker 클라이언트와 클러스터 양쪽에 연동했습니다.
+highlight: "TLS · containerd 설정 · 권한 · systemd 자동 시작 문제를 단계별로 해결"
+tags: [Kubernetes, Kubespray, Harbor, containerd, Calico, Ubuntu, WSL]
+---
+
+## 개요
+
+온프레미스 환경에서 Kubernetes 클러스터를 처음부터 구성하고, 외부 레지스트리에 의존하지 않도록 사내용 프라이빗 레지스트리(Harbor)를 붙인 프로젝트입니다.
+
+- WSL Ubuntu를 컨트롤 노드로 두고 Kubespray로 멀티 노드 클러스터 배포
+- Ubuntu 24.04 VM에 Harbor 설치, 단독 Docker 클라이언트와 K8s 노드(containerd) 모두에서 이미지 push/pull 연동
+
+## 아키텍처
+
+> TODO: 아키텍처 다이어그램 이미지를 `public/projects/kubespray-harbor.png`에 넣고, 위쪽 frontmatter에 `image: /projects/kubespray-harbor.png` 를 추가하세요.
+
+TODO: 노드 구성 (마스터 N대 / 워커 N대, 사양), 네트워크 대역, CNI(Calico 모드) 등
+
+## 내 역할
+
+- TODO
+
+## 트러블슈팅
+
+### 1. 기존 클러스터 kubeconfig를 덮어쓰지 않고 병합
+
+- **문제:** Kubespray로 새 클러스터를 만들면서 이미 쓰던 클러스터의 kubeconfig가 덮어써질 위험이 있었음
+- **해결:** TODO: kubeconfig 병합 방법 (context 분리 등)
+- **결과:** TODO
+
+### 2. Harbor TLS 인증서 신뢰 문제
+
+- **문제:** TODO: 어떤 에러가 났는지 (x509 등)
+- **원인:** TODO
+- **해결:** TODO
+- **결과:** TODO
+
+### 3. containerd에서 Harbor 이미지 pull 실패
+
+- **문제:** TODO
+- **원인:** TODO
+- **해결:** TODO: containerd 설정 변경 내용
+
+### 4. 권한 · systemd 자동 시작 문제
+
+- **문제:** TODO: VM 재부팅 후 Harbor가 올라오지 않음 등
+- **해결:** TODO
+
+## 성과 및 배운 점
+
+- TODO
