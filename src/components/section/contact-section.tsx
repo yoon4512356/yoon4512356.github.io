@@ -6,8 +6,8 @@ export default function ContactSection() {
   const email: string = DATA.contact.email;
   return (
     <div className="border rounded-xl p-10 relative">
-      <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
-        <span className="text-background text-sm font-medium">Contact</span>
+      <div className="absolute -top-5 sm:-top-6 border bg-primary z-10 rounded-2xl px-6 py-2 sm:px-8 sm:py-2.5 shadow-sm left-1/2 -translate-x-1/2">
+        <span className="text-background text-base sm:text-lg font-semibold tracking-tight">Contact</span>
       </div>
       <div className="absolute inset-0 top-0 left-0 right-0 h-1/2 rounded-xl overflow-hidden">
         <FlickeringGrid

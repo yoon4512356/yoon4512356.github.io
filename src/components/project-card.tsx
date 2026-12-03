@@ -23,9 +23,9 @@ export function ProjectCard({ slug, title, summary, period, team, role, highligh
     >
       <div className="relative shrink-0">
         {image ? (
-          <img src={image} alt={title} className="w-full h-44 object-cover bg-muted" />
+          <img src={image} alt={title} className="w-full h-36 object-cover bg-muted" />
         ) : (
-          <div className="w-full h-44 bg-muted flex items-center justify-center text-xs font-mono text-muted-foreground">
+          <div className="w-full h-36 bg-muted flex items-center justify-center text-xs font-mono text-muted-foreground">
             {"// architecture diagram"}
           </div>
         )}

@@ -10,7 +10,7 @@ export default function ProjectsSection() {
   return (
     <div className="flex min-h-0 flex-col gap-y-8">
       <SectionPill label="Projects" />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr relative left-1/2 -translate-x-1/2 w-[min(1040px,calc(100vw-3rem))]">
         {projects.map((p, id) => (
           <BlurFade key={p.slug} delay={BLUR_FADE_DELAY * 12 + id * 0.05} className="h-full">
             <ProjectCard
