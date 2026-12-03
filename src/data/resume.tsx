@@ -13,7 +13,7 @@ export const DATA = {
   location: "Seoul, Korea",
   role: "Infra / DevOps Engineer",
   description:
-    "온프레미스 Kubernetes부터 AWS EKS까지, 안정적으로 돌아가는 인프라를 설계하고 운영하는 엔지니어입니다.",
+    "온프레미스 Kubernetes부터 AWS EKS까지,\n안정적으로 돌아가는 인프라를 설계하고 운영하는 엔지니어입니다.",
   heroSkills: ["Linux", "DB", "Docker", "Kubernetes", "AWS", "CI/CD"],
   avatarUrl: "/me.png", // public/me.png 에 프로필 사진을 넣으면 표시됩니다 (없으면 이니셜)
 

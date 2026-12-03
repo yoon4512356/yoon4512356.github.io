@@ -26,26 +26,26 @@ export default function Page() {
       {/* Hero */}
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-3 flex flex-col order-2 md:order-1">
+          <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+            <BlurFade delay={BLUR_FADE_DELAY} className="shrink-0">
+              <Avatar className="size-24 md:size-28 border rounded-full shadow-lg ring-4 ring-muted">
+                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                <AvatarFallback>{DATA.initials}</AvatarFallback>
+              </Avatar>
+            </BlurFade>
+            <div className="gap-3 flex flex-col min-w-0">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
                 className="text-2xl font-semibold tracking-tighter sm:text-3xl lg:text-4xl"
                 yOffset={8}
                 text={`안녕하세요, ${DATA.name}입니다`}
               />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
+              <BlurFade delay={BLUR_FADE_DELAY * 1.5}>
+                <p className="text-muted-foreground md:text-lg whitespace-pre-line leading-relaxed">
+                  {DATA.description}
+                </p>
+              </BlurFade>
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
           </div>
           <BlurFade delay={BLUR_FADE_DELAY * 2} className="-mt-3">
             <div className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2">
@@ -64,9 +64,11 @@ export default function Page() {
       </section>
 
       {/* About Me */}
-      <BlurFade delay={BLUR_FADE_DELAY * 4}>
-        <SectionPill label="About Me" />
-      </BlurFade>
+      <div id="about" className="mt-12 scroll-mt-24">
+        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+          <SectionPill label="About Me" />
+        </BlurFade>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14 relative left-1/2 -translate-x-1/2 w-[min(1040px,calc(100vw-3rem))]">
         {/* Education & Training */}
@@ -158,7 +160,7 @@ export default function Page() {
         </section>
       </div>
 
-      <section id="projects">
+      <section id="projects" className="mt-12 scroll-mt-24">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
         </BlurFade>

@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import Sidebar from "@/components/sidebar";
 
 // 한글 가독성을 위해 Pretendard 사용 (폰트 파일을 레포에 포함해 외부 요청 없음)
 const pretendard = localFont({
@@ -81,7 +82,8 @@ export default function RootLayout({
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <div className="relative z-10 max-w-2xl mx-auto pt-0 pb-24 sm:pt-24 xl:pt-24 px-6">
+              <Sidebar />
               {children}
             </div>
           </TooltipProvider>

@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+
+const ITEMS = [
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+];
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const [active, setActive] = useState<string>(onHome ? "about" : "projects");
+
+  useEffect(() => {
+    if (!onHome) {
+      setActive("projects");
+      return;
+    }
+    const onScroll = () => {
+      const el = document.getElementById("projects");
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      setActive(top < window.innerHeight * 0.4 ? "projects" : "about");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [onHome]);
+
+  const linkCls = (id: string) =>
+    cn(
+      "transition-colors",
+      active === id ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+    );
+
+  return (
+    <>
+      {/* PC: 왼쪽 고정 사이드바 */}
+      <nav className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-1 w-28">
+        {ITEMS.map((item) => (
+          <Link
+            key={item.id}
+            href={`/#${item.id}`}
+            className={cn(
+              "flex items-center gap-2 py-2 text-sm",
+              linkCls(item.id)
+            )}
+          >
+            <span
+              className={cn(
+                "h-px transition-all",
+                active === item.id ? "w-8 bg-foreground" : "w-4 bg-muted-foreground/50"
+              )}
+            />
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      {/* 태블릿 · 모바일: 상단 메뉴 */}
+      <nav className="xl:hidden sticky top-0 z-50 -mx-6 px-6 py-3 mb-6 bg-background/80 backdrop-blur border-b border-border/60 flex gap-5 text-sm">
+        {ITEMS.map((item) => (
+          <Link key={item.id} href={`/#${item.id}`} className={linkCls(item.id)}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}
