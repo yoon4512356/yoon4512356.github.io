@@ -107,54 +107,50 @@ export default function Page() {
           <div className="flex min-h-0 flex-col gap-y-6">
             <SectionTitle delay={BLUR_FADE_DELAY * 7}>Certifications & Awards</SectionTitle>
             <div className="flex flex-col gap-6">
-              {DATA.certifications.map((cert, index) => {
-                const inner = (
-                  <div className="flex items-center gap-x-3 justify-between group">
-                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                      <div className="size-8 md:size-10 border border-emerald-200 rounded-full shadow ring-2 ring-emerald-100 bg-emerald-50 dark:bg-emerald-950 dark:ring-emerald-900 flex-none flex items-center justify-center">
-                        <Award className="size-4 md:size-5 text-emerald-600 dark:text-emerald-400" />
-                      </div>
-                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                        <div className="font-semibold leading-none flex items-center gap-2">
-                          {cert.name}
-                          {cert.href && (
-                            <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                          )}
+              {[
+                ...DATA.certifications.map((c) => ({ ...c, kind: "cert" as const })),
+                ...DATA.awards.map((a) => ({ ...a, href: "", kind: "award" as const })),
+              ]
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map((item, index) => {
+                  const isCert = item.kind === "cert";
+                  const inner = (
+                    <div className="flex items-center gap-x-3 justify-between group">
+                      <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                        {isCert ? (
+                          <div className="size-8 md:size-10 border border-emerald-200 rounded-full shadow ring-2 ring-emerald-100 bg-emerald-50 dark:bg-emerald-950 dark:ring-emerald-900 flex-none flex items-center justify-center">
+                            <Award className="size-4 md:size-5 text-emerald-600 dark:text-emerald-400" />
+                          </div>
+                        ) : (
+                          <div className="size-8 md:size-10 border border-amber-200 rounded-full shadow ring-2 ring-amber-100 bg-amber-50 dark:bg-amber-950 dark:ring-amber-900 flex-none flex items-center justify-center">
+                            <Trophy className="size-4 md:size-5 text-amber-500 dark:text-amber-400" />
+                          </div>
+                        )}
+                        <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                          <div className="font-semibold leading-none flex items-center gap-2">
+                            {item.name}
+                            {item.href && (
+                              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
+                            )}
+                          </div>
+                          <div className="text-sm text-muted-foreground">{item.issuer}</div>
                         </div>
-                        <div className="text-sm text-muted-foreground">{cert.issuer}</div>
                       </div>
+                      <div className="text-xs tabular-nums text-muted-foreground flex-none">{item.date}</div>
                     </div>
-                    <div className="text-xs tabular-nums text-muted-foreground flex-none">{cert.date}</div>
-                  </div>
-                );
-                return (
-                  <BlurFade key={cert.name} delay={BLUR_FADE_DELAY * 8 + index * 0.05}>
-                    {cert.href ? (
-                      <Link href={cert.href} target="_blank" rel="noopener noreferrer">
-                        {inner}
-                      </Link>
-                    ) : (
-                      inner
-                    )}
-                  </BlurFade>
-                );
-              })}
-              {DATA.awards.map((award, index) => (
-                <BlurFade key={award.name} delay={BLUR_FADE_DELAY * 8.5 + index * 0.05}>
-                  <div className="flex items-center gap-x-3 justify-between">
-                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                      <div className="size-8 md:size-10 border border-amber-200 rounded-full shadow ring-2 ring-amber-100 bg-amber-50 dark:bg-amber-950 dark:ring-amber-900 flex-none flex items-center justify-center">
-                        <Trophy className="size-4 md:size-5 text-amber-500 dark:text-amber-400" />
-                      </div>
-                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                        <div className="font-semibold leading-none">{award.name}</div>
-                        <div className="text-sm text-muted-foreground">{award.issuer}</div>
-                      </div>
-                    </div>
-                    <div className="text-xs tabular-nums text-muted-foreground flex-none">{award.date}</div>
-                  </div>
-                </BlurFade>
-              ))}
+                  );
+                  return (
+                    <BlurFade key={item.name} delay={BLUR_FADE_DELAY * 8 + index * 0.05}>
+                      {item.href ? (
+                        <Link href={item.href} target="_blank" rel="noopener noreferrer">
+                          {inner}
+                        </Link>
+                      ) : (
+                        inner
+                      )}
+                    </BlurFade>
+                  );
+                })}
             </div>
           </div>
         </section>
