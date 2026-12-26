@@ -46,6 +46,12 @@ export const DATA = {
 
   certifications: [
     {
+      name: "AWS Certified Solutions Architect – Associate",
+      issuer: "Amazon Web Services",
+      date: "2026.12",
+      href: "",
+    },
+    {
       name: "CKA (Certified Kubernetes Administrator)",
       issuer: "CNCF",
       date: "2026.09",
